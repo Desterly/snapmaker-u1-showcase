@@ -20,3 +20,9 @@ Completed foundation checkpoint: TypeScript strict checking, eight unit tests an
 Completed: original vector Studio and attributed Reaper MIT Cutaway, physical-tool state, spool colors, axes/limits, speed/flow, material/temperatures, status and honest odometer counters. Native editor supports printer, appearance, limits and popup sections. Raster assets excluded.
 
 Checkpoint: strict TypeScript, 10 unit tests, build, and six Chromium browser tests passed. Browser tests exercise synthetic HA state updates, offline behavior, odometer re-enable, editor events, light/dark styling and 360/768/1440px widths. Screenshots under artifacts/screenshots. This is real browser evidence with synthetic data, not a live HA test. Bundle: 55,739 bytes.
+
+## Phase 3: official card composition
+
+Completed: reusable official-card wrapper, configurable controls/filament modal, preserved device/show configuration, live hass forwarding, registration wait/retry, duplicate-import guards, close/reopen/reconnect cleanup and preview suppression. Only documented HA helpers create the registered official cards.
+
+Checkpoint: strict TypeScript, 10 unit tests, build and 10 Chromium tests passed. Four composition tests load the actual checksum-verified Ironoxx 2.4.1 bundle from ignored test cache in both resource orders, inspect updated telemetry and verify its camera/display timer and language-listener cleanup after disconnect. Full-card access is also tested. HA helpers, registry and state are simulated; there is no live camera stream or live HA session. No commands were sent. Bundle: 63,678 bytes.

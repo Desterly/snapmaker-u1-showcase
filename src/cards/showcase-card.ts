@@ -1,5 +1,6 @@
 import { css, html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import { keyed } from 'lit/directives/keyed.js';
 import { ProviderElement } from '../components/provider-element';
 import { normalizeConfig, DEFAULTS, type ShowcaseConfig, type Visual } from '../config';
 import { studioDiagram } from '../graphics/studio';
@@ -10,6 +11,8 @@ import type { HomeAssistant, PrinterModel } from '../types';
 export class ShowcaseCard extends ProviderElement {
   protected config: ShowcaseConfig = normalizeConfig({});
   protected defaultVisualization: Visual = 'studio';
+  private popupOpen = false;
+  private pane: 'controls' | 'filament' = 'controls';
   protected override get selectedDevice(): string | undefined { return this.config.device; }
   static getConfigElement(): HTMLElement { return document.createElement('snapmaker-u1-showcase-editor'); }
   static getStubConfig(hass?: HomeAssistant): Record<string, unknown> { return { visualization: 'studio' }; }
@@ -19,7 +22,18 @@ export class ShowcaseCard extends ProviderElement {
   }
   getCardSize(): number { return 7; }
   getGridOptions(): Record<string, unknown> { return { columns: 12, rows: 'auto', min_columns: 6 }; }
-  protected openControls(): void { this.dispatchEvent(new CustomEvent('showcase-open-controls', { bubbles: true, composed: true })); }
+  protected openControls(): void { if (this.preview || !this.config.popup.enabled) return; this.popupOpen = true; this.pane = 'controls'; this.requestUpdate(); }
+  private _preview = false;
+  set preview(value: boolean) { this._preview = !!value; if (value) this.closePopup(); }
+  get preview(): boolean { return this._preview; }
+  set editMode(value: boolean) { this.preview = value; }
+  get editMode(): boolean { return this.preview; }
+  private closePopup(): void { this.popupOpen = false; this.requestUpdate(); void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLButtonElement>('.printer')?.focus()); }
+  override disconnectedCallback(): void { this.popupOpen = false; this.requestUpdate(); super.disconnectedCallback(); }
+  protected override updated(): void {
+    const dialog = this.renderRoot.querySelector<HTMLDialogElement>('dialog');
+    if (dialog && this.popupOpen && !dialog.open) dialog.showModal();
+  }
   static override styles = css`
     :host{display:block;min-width:0;--showcase-accent:#ee8368}*{box-sizing:border-box}article{container-type:inline-size;border:1px solid var(--divider-color,#dce1e6);border-radius:20px;background:var(--ha-card-background,var(--card-background-color,#fff));color:var(--primary-text-color,#202a36);padding:18px;font-family:var(--primary-font-family,system-ui);box-shadow:0 4px 22px #14243a08}
     article.light{--primary-text-color:#202a36;--secondary-text-color:#657384;--ha-card-background:#fff;--divider-color:#dce1e6}
@@ -27,8 +41,18 @@ export class ShowcaseCard extends ProviderElement {
     header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.eyebrow{font-size:10px;letter-spacing:.19em;font-weight:700;color:var(--secondary-text-color,#657384);text-transform:uppercase}h2{font-size:19px;font-weight:680;letter-spacing:-.025em;margin:4px 0 0}.state{display:flex;align-items:center;gap:6px;font-size:11px;padding:6px 9px;border:1px solid var(--divider-color,#dce1e6);border-radius:30px;white-space:nowrap}.dot{width:6px;height:6px;border-radius:100%;background:var(--showcase-accent)}.offline .dot{background:#8a94a2}
     .figure{position:relative;overflow:hidden;border-radius:12px;background:#141d27}.printer{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:inherit}.printer:disabled{cursor:default}.printer:focus-visible{outline:3px solid var(--showcase-accent);outline-offset:-4px}.printer svg{display:block;width:100%;height:auto}.figure-caption{position:absolute;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;font-size:10px;color:#cbd6df}.figure-caption span{padding:4px 8px;background:#111c29dd;border:1px solid #ffffff20;border-radius:7px}.figure-caption .mounted{color:#f8d3b8}
     .axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.axis{font-size:12px}.axis div{display:flex;justify-content:space-between;gap:4px}.axis b{font-size:10px;font-weight:650}.track{height:3px;background:var(--divider-color,#dce1e6);border-radius:10px;margin-top:7px;overflow:hidden}.fill{display:block;height:3px;border-radius:10px;background:var(--axis-color);max-width:100%}.axis small{color:var(--secondary-text-color,#657384);font-size:9px}.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tool{border:1px solid var(--divider-color,#dce1e6);border-radius:10px;min-width:0;padding:9px 7px}.tool.mounted{border-color:var(--showcase-accent)}.tool-head{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}.swatch{width:9px;height:9px;border-radius:50%;background:var(--filament);box-shadow:inset 0 0 0 1px #0002}.material{font-size:10px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--secondary-text-color,#657384);margin-top:5px}.temp{font-variant-numeric:tabular-nums;font-size:12px;margin-top:5px}.position{font-size:9px;color:var(--secondary-text-color,#657384);margin-top:4px}.selected{color:var(--showcase-accent)}footer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--divider-color,#dce1e6);margin-top:15px;padding-top:13px}.odometer{font-size:13px;font-variant-numeric:tabular-nums;font-weight:650}.odometer small{font-size:9px;color:var(--secondary-text-color,#657384);font-weight:400;margin-left:3px}.hint{font-size:10px;color:var(--secondary-text-color,#657384)}.notice{margin:11px 0 0;border-left:2px solid var(--showcase-accent);padding:2px 0 2px 10px;font-size:11px;line-height:1.5;color:var(--secondary-text-color,#657384)}.setup{padding:20px 5px;min-height:150px;line-height:1.6}.waiting{color:var(--secondary-text-color,#657384)}
+    dialog{box-sizing:border-box;width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--divider-color,#aab);border-radius:18px;background:var(--card-background-color,#fff);color:var(--primary-text-color,#233143);box-shadow:0 25px 100px #0006}dialog::backdrop{background:#09111caa;backdrop-filter:blur(3px)}.popup-header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 22px 12px}.close{font:24px system-ui;border:0;background:transparent;color:inherit;cursor:pointer;padding:4px 10px;border-radius:7px}nav{display:flex;gap:8px;padding:0 22px 15px;border-bottom:1px solid var(--divider-color,#ddd)}nav button{border:1px solid var(--divider-color,#ccd);background:transparent;color:inherit;border-radius:8px;padding:8px 14px;font:13px system-ui;cursor:pointer}nav button[aria-pressed=true]{background:var(--showcase-accent);border-color:var(--showcase-accent);color:#18212b}.popup-body{padding:16px;min-height:80px}.popup-note{padding:0 22px 16px;margin:0;font:11px/1.5 system-ui;color:var(--secondary-text-color,#657384)}
     @container(max-width:360px){article{padding:12px}.axes{gap:8px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.figure-caption{font-size:8px;bottom:6px;left:6px;right:6px}.figure-caption span{padding:3px 5px}h2{font-size:17px}footer{align-items:start;flex-direction:column;gap:5px}}
   `;
+  private renderPopup() {
+    if (!this.popupOpen) return nothing;
+    const device = this.inspection?.printer?.id;
+    const sections = this.config.popup[this.pane];
+    return html`<dialog aria-label="Printer controls" @cancel=${() => this.closePopup()} @close=${() => { if (this.popupOpen) this.closePopup(); }} @click=${(e: MouseEvent) => { if (e.target === e.currentTarget) this.closePopup(); }}>
+      <div class="popup-shell" @click=${(e: Event) => e.stopPropagation()}><div class="popup-header"><div><div class="eyebrow">${this.inspection?.printer?.name ?? 'Choose a printer'}</div><h2>Printer controls</h2></div><button class="close" aria-label="Close controls" @click=${this.closePopup}>×</button></div>
+      <nav aria-label="Control panes">${(['controls', 'filament'] as const).map(pane => html`<button aria-pressed=${this.pane === pane} @click=${() => { this.pane = pane; this.requestUpdate(); }}>${pane === 'controls' ? 'Controls' : 'Filament & heat'}</button>`)}</nav>
+      <div class="popup-body">${!device ? html`<p>Choose an Ironoxx printer in the visual editor first.</p>` : !sections.length ? html`<p>No sections selected for this pane. Configure the popup in the visual editor.</p>` : keyed(this.pane, html`<snapmaker-u1-showcase-official .hass=${this._hass} .configuration=${{ device, sections }}></snapmaker-u1-showcase-official>`)}</div><p class="popup-note">Controls are provided by the official Ironoxx integration. Its safety checks and confirmations apply.</p></div></dialog>`;
+  }
   protected renderFigure(model: PrinterModel) {
     const cfg = this.config, axes = ['x', 'y', 'z'] as const;
     const graphic = cfg.visualization === 'cutaway' ? cutawayDiagram(model) : studioDiagram(model);
@@ -48,7 +72,7 @@ export class ShowcaseCard extends ProviderElement {
       ${model ? html`<footer>${cfg.show_odometer ? html`<div class="odometer" data-testid="odometer">${reading(model.hours, 1)}<small>HOURS</small> &nbsp; ${reading(cfg.jobs === 'completed' ? model.completedJobs : model.totalJobs)}<small>${cfg.jobs === 'completed' ? 'COMPLETED' : 'TOTAL JOBS'}</small></div>` : nothing}<span class="hint">${cfg.popup.enabled ? 'Tap printer for official controls ↗' : 'Read-only visualization'}</span></footer>` : ''}
       ${this.registryError ? html`<p class="notice" role="alert">${this.registryError}</p>` : ''}
       ${this.inspection?.diagnostics.map(d => html`<p class="notice" data-code=${d.code} role=${d.level === 'error' ? 'alert' : 'status'}>${d.message}</p>`)}
-    </article>`;
+    </article>${this.renderPopup()}`;
   }
 }
 export class CutawayCard extends ShowcaseCard {
