@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Showcase · Synthetic preview</title>
+<style>body{margin:0;padding:32px;background:#f0f3f6;font-family:system-ui;color:#233143;--primary-text-color:#233143;--secondary-text-color:#6c7b8c;--card-background-color:#fff;--divider-color:#dbe2e8}header{max-width:1400px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:30px;letter-spacing:-.04em;margin:5px 0}p{font-size:13px;line-height:1.6;margin:0}.kicker{font-size:10px;letter-spacing:.22em;color:#9c604d;font-weight:700}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1400px;margin:auto}button{padding:9px 16px;border-radius:9px;border:1px solid #cbd5df;background:#fff;color:inherit;cursor:pointer}body.dark{background:#141c26;color:#e4ecf4;--primary-text-color:#e4ecf4;--secondary-text-color:#9daebe;--card-background-color:#202a36;--divider-color:#3d4b5a}@media(max-width:800px){body{padding:12px}main{grid-template-columns:1fr}header{align-items:start;gap:10px}h1{font-size:23px}}</style>
+<header><div><div class="kicker">SNAPMAKER U1 / SHOWCASE</div><h1>Your printer, in perspective.</h1><p>Development preview · Synthetic telemetry only · No printer or Home Assistant connection.</p></div><button id="theme">Toggle theme</button></header>
+<main id="cards"></main>
+<script type="module">
+import { fixture } from '/fixture.js';
+window.demo = { hass: fixture(), serviceCalls: [], disconnected: 0 };
+window.demo.hass.language = 'en'; window.demo.hass.locale = {language:'en',number_format:'comma_decimal'};
+window.demo.hass.config.currency = 'USD'; window.demo.hass.services = {snapmaker_u1_card:{machine_command:{}}};
+window.demo.hass.callService = async (...args) => { window.demo.serviceCalls.push(args); throw new Error('Synthetic preview: commands prohibited'); };
+window.demo.hass.callWS = async () => { throw new Error('Synthetic preview: no HA connection'); };
+window.loadCardHelpers = async () => ({ createCardElement: config => {
+  const el = document.createElement(config.type.replace(/^custom:/,''));
+  if (!el.setConfig) throw new Error('Official component missing');
+  el.setConfig(config); return el;
+} });
+const params = new URLSearchParams(location.search);
+if (params.get('provider')==='first') await import('/provider.js');
+await import('/showcase.js');
+for (const type of ['studio','cutaway']) {
+  const card = document.createElement('snapmaker-u1-showcase-'+type);
+  card.setConfig({device:'device-1'}); card.hass = window.demo.hass; document.querySelector('#cards').append(card);
+}
+document.querySelector('#theme').onclick = () => document.body.classList.toggle('dark');
+window.demo.refresh = () => document.querySelectorAll('#cards > *').forEach(card=>card.hass={...window.demo.hass});
+window.demo.loadProvider = () => import('/provider.js');
+window.demo.ready = true;
+</script></html>

@@ -14,3 +14,9 @@
 ## Phase 1: foundation
 
 Completed foundation checkpoint: TypeScript strict checking, eight unit tests and the minimal installable diagnostic build passed. Dependencies pinned with lockfile; generated development bundle 26,347 bytes. Tests use synthetic, source-shaped HA snapshots. No real HA instance has been validated. Later milestones add browser/actual-provider evidence.
+
+## Phase 2: native visualizations and editor
+
+Completed: original vector Studio and attributed Reaper MIT Cutaway, physical-tool state, spool colors, axes/limits, speed/flow, material/temperatures, status and honest odometer counters. Native editor supports printer, appearance, limits and popup sections. Raster assets excluded.
+
+Checkpoint: strict TypeScript, 10 unit tests, build, and six Chromium browser tests passed. Browser tests exercise synthetic HA state updates, offline behavior, odometer re-enable, editor events, light/dark styling and 360/768/1440px widths. Screenshots under artifacts/screenshots. This is real browser evidence with synthetic data, not a live HA test. Bundle: 55,739 bytes.
