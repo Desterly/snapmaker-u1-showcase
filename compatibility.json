@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "adapterVersion": "1.0.0",
+  "provider": "snapmaker_u1_card",
+  "homeAssistant": {
+    "minimum": "2026.11.0",
+    "verification": "Documented interface target; real Home Assistant validation pending"
+  },
+  "testedProviders": [{
+    "version": "2.4.1",
+    "commit": "9c3d923d869f5703ed2d8f2b0253ddb86ddc1fbe",
+    "frontendSha256": "db79156cd035757188163269bd53717ffa55845e78f436eb5cafec3799a6a034"
+  }],
+  "fullCard": "snapmaker-u1-card-ironoxx",
+  "sectionCard": "snapmaker-u1-section-card",
+  "roles": ["machine", "filaments", "statistics", "files"],
+  "policy": "Exact tested provider versions only; unknown versions retain official-card access with diagnostic warnings. No direct printer commands."
+}

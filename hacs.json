@@ -1,0 +1,7 @@
+{
+  "name": "Snapmaker U1 Showcase",
+  "filename": "snapmaker-u1-showcase.js",
+  "homeassistant": "2026.11.0",
+  "hide_default_branch": true,
+  "render_readme": true
+}
