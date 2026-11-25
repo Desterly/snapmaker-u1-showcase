@@ -14,7 +14,7 @@ export interface ShowcaseConfig {
   panels?: Panel[]; popup: PopupConfig; appearance: 'theme' | 'light' | 'dark';
   accent_color: string; show_odometer: boolean; jobs: 'completed' | 'total';
 }
-const SECTIONS = ['stage', 'job', 'queue', 'files', 'history', 'toolheads', 'climate', 'motion', 'layer', 'spools', 'maintenance', 'mesh', 'console', 'system', 'display', 'messages', 'stats', 'charts', 'timelapse'];
+export const SECTIONS = ['stage', 'job', 'queue', 'files', 'history', 'toolheads', 'climate', 'motion', 'layer', 'spools', 'maintenance', 'mesh', 'console', 'system', 'display', 'messages', 'stats', 'charts', 'timelapse'];
 export const DEFAULTS: ShowcaseConfig = {
   visualization: 'studio', layout: 'full', axis_limits: { x: [0, 271], y: [0, 335], z: [-6, 275] },
   popup: { enabled: true, controls: ['motion', 'climate'], filament: ['toolheads'] },

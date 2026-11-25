@@ -1,15 +1,15 @@
 import { LitElement, css, html } from 'lit';
-import { DEFAULTS, PANELS, normalizeConfig, type ShowcaseConfig } from './config';
+import { PANELS, SECTIONS, normalizeConfig, type ShowcaseConfig } from './config';
 import { discoverPrinters } from './data/ironoxx';
 import type { HomeAssistant } from './types';
 
 export class ShowcaseEditor extends LitElement {
   static override properties = { hass: { attribute: false }, config: { state: true }, error: { state: true } };
   declare hass?: HomeAssistant;
-  private config: ShowcaseConfig = normalizeConfig({});
-  private error = '';
+  protected config: ShowcaseConfig = normalizeConfig({});
+  protected error = '';
   static override styles = css`
-    :host{display:block;color:var(--primary-text-color,#222);font:14px/1.5 system-ui}fieldset{border:1px solid var(--divider-color,#ddd);border-radius:12px;margin:12px 0;padding:14px}legend{font-weight:650}label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:9px 0}select,input{font:inherit;color:inherit;background:var(--card-background-color,#fff);border:1px solid var(--divider-color,#bbb);border-radius:7px;padding:8px;max-width:65%}input[type=number]{width:84px}input[type=checkbox]{accent-color:#db775e}.axes{display:flex;gap:12px;flex-wrap:wrap}.axes label{display:grid;gap:5px}.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:4px 15px}.panels label{justify-content:flex-start}small{color:var(--secondary-text-color,#657)}.error{color:var(--error-color,#b33)}textarea{box-sizing:border-box;width:100%;min-height:130px;font:12px monospace;background:var(--card-background-color,#fff);color:inherit;border:1px solid var(--divider-color,#bbb);border-radius:8px;padding:8px}
+    :host{display:block;color:var(--primary-text-color,#222);font:14px/1.5 system-ui}fieldset{border:1px solid var(--divider-color,#ddd);border-radius:12px;margin:12px 0;padding:14px}legend{font-weight:650}label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:9px 0}select,input{font:inherit;color:inherit;background:var(--card-background-color,#fff);border:1px solid var(--divider-color,#bbb);border-radius:7px;padding:8px;max-width:65%}input[type=number]{width:84px}input[type=checkbox]{accent-color:#db775e}.axes{display:flex;gap:12px;flex-wrap:wrap}.axes label{display:grid;gap:5px}.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:4px 15px}.panels label{justify-content:flex-start}small{color:var(--secondary-text-color,#657)}.error{color:var(--error-color,#b33)}button{font:inherit;border:1px solid var(--divider-color,#bbb);border-radius:7px;padding:5px 9px;background:var(--card-background-color,#fff);color:inherit;cursor:pointer}button:disabled{opacity:.45}li{margin:8px 0}textarea{box-sizing:border-box;width:100%;min-height:130px;font:12px monospace;background:var(--card-background-color,#fff);color:inherit;border:1px solid var(--divider-color,#bbb);border-radius:8px;padding:8px}
   `;
   setConfig(value: unknown): void {
     try { this.config = normalizeConfig(value); this.error = ''; } catch (error) { this.error = String(error); }
@@ -38,8 +38,10 @@ export class ShowcaseEditor extends LitElement {
       <label>Show odometer<input type="checkbox" aria-label="Show odometer" .checked=${cfg.show_odometer} @change=${(e: Event) => this.change({ show_odometer: (e.target as HTMLInputElement).checked })}></label>
       <label>Jobs counter<select aria-label="Jobs counter" .value=${cfg.jobs} @change=${(e: Event) => this.change({ jobs: this.value(e) as ShowcaseConfig['jobs'] })}><option value="completed">Successful completions</option><option value="total">Total attempts</option></select></label>
       <fieldset><legend>Popup</legend><label>Open on printer tap<input type="checkbox" aria-label="Enable popup" .checked=${cfg.popup.enabled} @change=${(e: Event) => this.change({ popup: { ...cfg.popup, enabled: (e.target as HTMLInputElement).checked } })}></label>
-      ${(['controls', 'filament'] as const).map(key => html`<label>${key === 'controls' ? 'Controls sections' : 'Filament sections'}<input aria-label=${`${key} sections`} .value=${cfg.popup[key].join(', ')} @change=${(e: Event) => this.change({ popup: { ...cfg.popup, [key]: this.value(e).split(',').map(s => s.trim()).filter(Boolean) } })}></label>`)}
-      <small>Comma-separated official sections, in order. Example: motion, climate, toolheads. No dashboard path is needed.</small></fieldset>
+      ${(['controls', 'filament'] as const).map(key => html`<fieldset><legend>${key === 'controls' ? 'Controls sections' : 'Filament sections'}</legend>
+      <ol>${cfg.popup[key].map((section, i) => html`<li>${section} <button type="button" aria-label=${`Move ${key} ${section} up`} ?disabled=${i === 0} @click=${() => { const list = [...cfg.popup[key]]; [list[i-1],list[i]] = [list[i],list[i-1]]; this.change({ popup: {...cfg.popup, [key]:list} }); }}>↑</button> <button type="button" aria-label=${`Remove ${key} ${section}`} @click=${() => this.change({ popup: {...cfg.popup, [key]:cfg.popup[key].filter(s => s !== section)} })}>Remove</button></li>`)}</ol>
+      <label>Add section<select aria-label=${`Add ${key} section`} .value=${''} ?disabled=${cfg.popup[key].length >= 8} @change=${(e: Event) => { const value = this.value(e); if(value) this.change({ popup: {...cfg.popup, [key]:[...cfg.popup[key], value]} }); (e.target as HTMLSelectElement).value = ''; }}><option value="">Choose an official section</option>${SECTIONS.filter(s => !cfg.popup[key].includes(s)).map(s => html`<option value=${s}>${s}</option>`)}</select></label></fieldset>`)}
+      <small>Up to eight official sections per pane. No dashboard path is needed.</small></fieldset>
       <fieldset><legend>Included dashboard panels</legend><small>Empty selection uses the selected layout's defaults. The complete official card is always accessible.</small><div class="panels">${PANELS.filter(p => p !== 'upstream').map(panel => html`<label><input type="checkbox" .checked=${cfg.panels?.includes(panel) ?? false} @change=${(e: Event) => {
         const panels = new Set(cfg.panels ?? []); (e.target as HTMLInputElement).checked ? panels.add(panel) : panels.delete(panel); this.change({ panels: panels.size ? [...panels] : undefined });
       }}>${panel}</label>`)}</div></fieldset>

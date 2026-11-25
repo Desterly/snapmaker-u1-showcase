@@ -26,3 +26,9 @@ Checkpoint: strict TypeScript, 10 unit tests, build, and six Chromium browser te
 Completed: reusable official-card wrapper, configurable controls/filament modal, preserved device/show configuration, live hass forwarding, registration wait/retry, duplicate-import guards, close/reopen/reconnect cleanup and preview suppression. Only documented HA helpers create the registered official cards.
 
 Checkpoint: strict TypeScript, 10 unit tests, build and 10 Chromium tests passed. Four composition tests load the actual checksum-verified Ironoxx 2.4.1 bundle from ignored test cache in both resource orders, inspect updated telemetry and verify its camera/display timer and language-listener cleanup after disconnect. Full-card access is also tested. HA helpers, registry and state are simulated; there is no live camera stream or live HA session. No commands were sent. Bundle: 63,678 bytes.
+
+## Phase 4: dashboard generation
+
+Completed: native dashboard strategy registration and required visual editor, Full/Minimal/Maintenance, independent panel selection, responsive native sections, appearance/visual/popup options and complete official-card fallback. Strategy generation writes no saved dashboard. Editable JSON snapshot export removes strategy ownership; optional manual conversion is documented separately from normal UI creation. Popup sections now use native add/remove/reorder controls.
+
+Checkpoint: strict TypeScript, 16 unit tests, build and 14 Chromium tests passed. Factory tests cover all layouts, multiple printers, panel overrides and immutable inputs. Browser tests exercise native strategy registration/editor/export, every generated official section, missing-helper recovery and disconnect/reconnect. HA's actual dashboard creation dialog and native sections layout engine still require live validation. Bundle: 68,937 bytes.
