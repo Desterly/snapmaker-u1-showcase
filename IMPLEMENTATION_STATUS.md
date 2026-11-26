@@ -51,7 +51,7 @@ Camera finding/deviation: source inspection established that upstream disconnect
 
 Core alpha is usable in the synthetic browser environment. Cooling automation, exact one-hour history, extra motion presets and additional artwork are deferred with reasons in FEATURE_PARITY.md; no companion integration is justified. Managed panel/style/popup choices and editable export provide initial customization. These optional features do not block this development release.
 
-Checkpoint: documentation/feature-ledger review, `git diff --check`, final local artifact verification and clean-source build reproduction are required for the local tag. There is no production deployment or public release. All implementation files are in the independent product; the original repositories and analysis reports remain read-only references.
+Checkpoint: documentation/feature-ledger review, `git diff --check`, local artifact verification and clean-source lockfile installation/build reproduction passed before the local tag. There is no production deployment or public release. All implementation files are in the independent product; the original repositories and analysis reports remain read-only references.
 
 ## Review handoff
 
@@ -61,3 +61,11 @@ Checkpoint: documentation/feature-ledger review, `git diff --check`, final local
 - Current evidence: 22 unit + 21 Chromium tests; actual checksum-verified official frontend with synthetic HA state/helpers; exact allowlisted build/release inputs; repeated deterministic bundle/ZIP builds; source-fingerprint probe with no observed drift.
 - Remaining: actual HA/HACS installation, native create/settings/sections rendering, permissions, live telemetry/camera resources, app webview, upgrade/rollback/removal and separately authorized hardware-control safety checks. Detailed steps in COMPATIBILITY.md.
 - Local alpha only; no Git remote, production dashboard changes, printer commands, installed automations or public publication.
+
+## Final read-only and clean-build audit
+
+A fresh `git archive` export of e13eecf installed all 50 locked packages with `npm ci --ignore-scripts` and passed `npm run check`: strict TypeScript, 22 unit tests, provenance allowlist, reproducibility and ZIP verification. Its bundle and ZIP were byte-identical to the working development build. The final audit update changes documentation only; final packages are regenerated from that documentation. Bundle SHA-256: `7c414f9f345ce9ff95796c00e4fe2c01aa17e90076490b9322bc524983a13ac0` (73,303 bytes).
+
+Reference preservation was verified after implementation: Ironoxx HEAD remains `94ee75ea286a7e5d126365e34885068c7c7e3b19`; Reaper HEAD remains `724a7c9d4b9763eeb4d4514b5a0303a717044c57`. Both working trees and indexes are clean. Migration report SHA-256 remains `52af2af3facef5033c9ccb3fee405ad56a89312ca3c30e78f0384209ebd299db`; architecture evaluation remains `face9ad5a1af4410ed615535f8f6ee131f12dc8fbf5993021e43045e9bf862b3`.
+
+Final project delivery excludes test-only provider caches and dependency directories. `npm ci` restores dependencies; `prepare-provider.mjs` prepares the ignored external fixture when browser tests are needed. Release artifacts and screenshots are retained locally. No remote is configured.
