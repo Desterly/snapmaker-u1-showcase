@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+const run=file=>execFileSync(process.execPath,[`scripts/${file}`],{stdio:'inherit'});
+const pkg=JSON.parse(await readFile('package.json','utf8'));
+run('build.mjs');run('verify-distribution.mjs');run('package.mjs');
+const first=await readFile('dist/snapmaker-u1-showcase.js');
+const archive=`artifacts/release/snapmaker-u1-showcase-v${pkg.version}.zip`;
+const firstArchive=await readFile(archive);
+run('build.mjs');run('package.mjs');
+assert.deepEqual(await readFile('dist/snapmaker-u1-showcase.js'),first,'Bundle is not reproducible');
+assert.deepEqual(await readFile(archive),firstArchive,'Release ZIP is not reproducible');
+console.log('Reproducible: two independent builds and release ZIPs are byte-identical in this toolchain.');

@@ -1,0 +1,52 @@
+# Installation and dashboard ownership
+
+## Prerequisites and supported path
+
+Configure the official Ironoxx Snapmaker U1 Card integration first, including its current frontend resource. The development test target is Ironoxx 2.4.1 and HA 2026.11+. Use a browser that supports ES2022, native dialog, container queries and custom elements. This alpha has not been installed in a real HA session; complete COMPATIBILITY.md's checklist on a test instance before production use.
+
+After a separately authorized repository/release publication, install **Snapmaker U1 Showcase** as a HACS **Dashboard** plugin. A custom repository entry, if required, needs the actual published repository URL; none exists yet. Reload the frontend after installation, then open Settings → Dashboards → Add dashboard → Community dashboards → Snapmaker U1 Showcase. Select printer, visualization, layout, panels and popup sections in its native editor. Create a new dashboard with a new URL of your choosing. Showcase does not inspect or rewrite existing dashboards and does not require a particular URL.
+
+HACS owns the Showcase resource in normal storage mode. Ironoxx owns its own resource and auxiliary language/renderer assets. Keep both products separately updated. Do not copy the official bundle into Showcase. If the community choice does not appear, reload after the resource is registered, inspect Resources and open the Showcase diagnostics card. UI labels can vary with HA/HACS versions and remain a live-validation item.
+
+## Review this unpublished local alpha
+
+The release is installable as a local custom resource on a **test** Home Assistant instance. This is the development exception to the normal HACS workflow, since publishing is not authorized.
+
+1. Build with `npm ci && npm run check`, or use the supplied unpacked release under `artifacts/release/v0.1.0-alpha.1/`. Check `SHA256SUMS` (for example, `sha256sum -c SHA256SUMS` inside that directory).
+2. Copy **only** `snapmaker-u1-showcase.js` into the test instance's `/config/www/snapmaker-u1-showcase/`. There are no separate image assets. Keep accompanying license notices with your copy.
+3. In the test instance's dashboard Resources UI, add `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.1` as **JavaScript module**. Keep the official Ironoxx integration resource registered as well. A resource reload/full browser reload loads the new constructors.
+4. Create a new Community dashboard as above. Review diagnostics and the live checklist before any physical-printer control. No part of this installation is performed by this repository's scripts.
+
+The ZIP is a review/install archive; it is not the newer HA 2026.12-only frontend ZIP installation format. Future HACS releases should attach the standalone JS file with its exact name. This project uses standard `dist/` plugin discovery and `hacs.json`, without requiring that newer format.
+
+## YAML-managed resources
+
+If Lovelace resources are managed in YAML, HA/HACS cannot take over resource registration. Add a module resource in the existing `lovelace.resources` configuration using the HACS-managed URL `/hacsfiles/snapmaker-u1-showcase/snapmaker-u1-showcase.js` (after future HACS installation), or the local test URL above. Do not duplicate the resource in storage and YAML. Preserve your existing configuration; reload resources/restart only as required by your HA resource mode. Strategy creation still uses the native UI where supported; YAML-managed dashboards themselves may require configuring a strategy explicitly:
+
+```yaml
+strategy:
+  type: custom:snapmaker-u1-showcase
+  device: YOUR_HA_DEVICE_REGISTRY_ID
+  visualization: studio
+  layout: full
+```
+
+This is an advanced exception, not the normal installation workflow. No entity ID or printer IP is needed.
+
+## Managed settings and optional customization
+
+A managed dashboard regenerates its card configuration when loaded and when the relevant registries change. Edit its strategy settings to choose layout, panels, style, theme, limits or popup sections. Live state updates go directly to the cards; they do not regenerate the whole dashboard. Empty panel selection restores layout defaults. Axis limits affect visualization only, never printer travel limits.
+
+To own and edit individual cards, open Showcase's strategy settings and choose **Download editable dashboard**. This downloads plain dashboard JSON with no strategy. Create a **separate empty, user-controlled dashboard** and replace that new dashboard's Raw configuration with the downloaded JSON (JSON is valid YAML); save and edit its cards normally. This optional conversion uses the raw editor once. It does not affect the original managed dashboard or any existing dashboard. The exported configuration still depends on the Showcase resource and official Ironoxx cards. It stops receiving generated layout changes; ordinary live state/provider updates continue. Confirm native “Take control” behavior in the host version before relying on it; snapshot export is the explicit supported conversion fallback.
+
+## Upgrades, rollback and removal
+
+Update Ironoxx and Showcase independently after checking COMPATIBILITY.md and the compatibility manifest. Back up your strategy options and any user-owned snapshot first. HACS owns its resource/cache query; do not manually replace its JS. Reload the entire browser after an update because registered element constructors persist until reload. For a local alpha resource, replace the JS, change its `?v=` value and reload. Stable element identifiers do not include a version.
+
+Rollback with HACS's downloaded-version controls where available, or restore the previous local JS and its matching cache query. Restore exported dashboard options if a configuration schema changed. This alpha has schema 1 and does not migrate Reaper's old card aliases.
+
+For removal, first export/delete or edit dashboards that reference Showcase, including user-owned exports; then remove Showcase through HACS or remove its local resource entry and JS directory. Reload the frontend. Keep the official integration if you still use it. No backend services, automations, files, helpers or scheduled tasks are created by Showcase. Only workflow definitions exist in the Git repository; nothing schedules itself in HA.
+
+## Existing Reaper dashboards
+
+Leave existing dashboards untouched during review. New Showcase uses new stable card names and a separate dashboard. The old `u1-fusion-showcase-*` types continue to use their old copied frontend; updating Ironoxx or installing Showcase does not upgrade those old types. Inspect resources and retire Reaper dashboards/resources only through a separately reviewed migration. Do not install old bundles as the official provider. Tools/material and popup fixes are implemented and locally tested here; confirming the symptoms on your installed system still requires the live checklist.

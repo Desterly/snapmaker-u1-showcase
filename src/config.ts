@@ -30,6 +30,7 @@ export function normalizeConfig(value: unknown): ShowcaseConfig {
   if (!['full', 'minimal', 'maintenance'].includes(cfg.layout)) throw new Error('Choose Full, Minimal or Maintenance.');
   if (!['theme', 'light', 'dark'].includes(cfg.appearance)) throw new Error('Appearance must be theme, light or dark.');
   if (!['completed', 'total'].includes(cfg.jobs)) throw new Error('Choose completed or total jobs.');
+  if (cfg.name !== undefined && (typeof cfg.name !== 'string' || cfg.name.length > 128)) throw new Error('Title must be text, up to 128 characters.');
   if (cfg.device !== undefined && (typeof cfg.device !== 'string' || !cfg.device.trim())) throw new Error('Choose a valid printer device.');
   if (!/^#[0-9a-f]{6}$/i.test(cfg.accent_color)) throw new Error('Accent color must be #RRGGBB.');
   for (const axis of ['x', 'y', 'z'] as const) {
@@ -43,5 +44,6 @@ export function normalizeConfig(value: unknown): ShowcaseConfig {
   }
   if (typeof cfg.popup.enabled !== 'boolean' || typeof cfg.show_odometer !== 'boolean') throw new Error('Popup and odometer toggles must be booleans.');
   if (cfg.panels !== undefined && (!Array.isArray(cfg.panels) || cfg.panels.some(p => !PANELS.includes(p)))) throw new Error('Unknown dashboard panel.');
+  if (cfg.panels) cfg.panels = cfg.panels.length ? [...new Set(cfg.panels)] : undefined;
   return cfg;
 }

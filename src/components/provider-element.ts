@@ -9,12 +9,13 @@ export class ProviderElement extends LitElement {
   protected registryError = '';
   protected get selectedDevice(): string | undefined { return undefined; }
   private generation = 0;
-  private registrySource: unknown;
+  private registrySource: unknown = Symbol('uninitialized');
+  private registryConnection?: object;
   private registryEntities?: HomeAssistant['entities'];
   set hass(value: HomeAssistant) {
     this._hass = value;
-    if (this.registrySource !== value.entities) {
-      this.registryEntities = undefined; this.registrySource = value.entities;
+    if (this.registrySource !== value.entities || this.registryConnection !== value.connection) {
+      this.registryEntities = undefined; this.registrySource = value.entities; this.registryConnection = value.connection;
       const generation = ++this.generation;
       void withRegistry(value).then(enriched => {
         if (generation !== this.generation || !this._hass) return;

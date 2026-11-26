@@ -13,11 +13,13 @@ export async function waitForElement(tag: string, signal: AbortSignal, milliseco
   if (signal.aborted) throw new DOMException('Card closed', 'AbortError');
   if (customElements.get(tag)) return;
   await new Promise<void>((resolve, reject) => {
-    const clean = () => { clearTimeout(timer); signal.removeEventListener('abort', abort); };
+    const clean = () => { clearTimeout(timer); signal.removeEventListener('abort', abort); window.removeEventListener('showcase-provider-ready', ready); };
+    const ready = () => { if (customElements.get(tag)) { clean(); resolve(); } };
     const abort = () => { clean(); reject(new DOMException('Card closed', 'AbortError')); };
     const timer = setTimeout(() => { clean(); reject(new Error(`Official ${tag} is not registered after ${milliseconds / 1000}s. Configure/update Ironoxx, check its frontend resource, then reload.`)); }, milliseconds);
     signal.addEventListener('abort', abort, { once: true });
-    void customElements.whenDefined(tag).then(() => { clean(); resolve(); });
+    // index.ts bridges the one-shot registry promise to this cancellable listener.
+    window.addEventListener('showcase-provider-ready', ready); ready();
   });
 }
 
@@ -39,7 +41,16 @@ export class OfficialCard extends LitElement {
     this.config = { device: config.device, sections: config.sections ? [...config.sections] : undefined, full: config.full === true };
     this.ensureChild();
   }
-  set hass(value: HomeAssistant) { this._hass = value; if (this.child) this.child.hass = value; this.ensureChild(); }
+  set hass(value: HomeAssistant) {
+    this._hass = value;
+    try { if (this.child) this.child.hass = value; }
+    catch (error) {
+      this.child?.remove(); this.child = undefined; this.loading = false;
+      this.error = `Official card could not process this HA update. Check Ironoxx/Showcase compatibility and retry. ${String(error)}`;
+      this.requestUpdate();
+    }
+    this.ensureChild();
+  }
   get hass(): HomeAssistant | undefined { return this._hass; }
   set preview(value: boolean) { this._preview = !!value; if (this.child) { this.child.preview = this._preview; this.child.editMode = this._preview; } }
   get preview(): boolean { return this._preview; }

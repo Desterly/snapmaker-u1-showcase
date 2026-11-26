@@ -59,7 +59,7 @@ export function inspectPrinter(hass: HomeAssistant, device?: string): Inspection
   if (!entryId) diagnostics.push(issue('entry-missing', 'The provider did not supply a consistent config-entry identity.', 'error'));
   const version = typeof files?.attributes.version === 'string' ? files.attributes.version : printer.version;
   if (!compatibility.testedProviders.some(p => p.version === version)) diagnostics.push(issue('provider-version', `Ironoxx ${version ?? 'version unknown'} is not in this alpha’s tested provider list (2.4.1). Official cards remain accessible; telemetry is validated field by field.`));
-  const live = f.live === true && valid(machine?.state) && hass.connected !== false;
+  const live = f.live === true && valid(machine?.state) && valid(filament?.state) && hass.connected !== false;
   if (!live) diagnostics.push(issue('offline', 'Printer offline or live telemetry unavailable. Spool metadata/statistics may be retained; live positions and temperatures are hidden.', 'info'));
   if (live && (!m.values || Array.isArray(m.values) || typeof m.values !== 'object')) diagnostics.push(issue('machine-contract', 'The machine sensor values object changed or is missing. Update Showcase or report the provider contract.', 'error'));
   if (filament && (!Array.isArray(f.slots) || !Array.isArray(f.head_states))) diagnostics.push(issue('filament-contract', 'Filament slots/head_states are missing or changed. Tool status will stay unknown.', 'error'));
@@ -72,11 +72,17 @@ export function inspectPrinter(hass: HomeAssistant, device?: string): Inspection
   const slots = Array.isArray(f.slots) ? f.slots.map(object) : [];
   const liveNumber = (key: string) => live ? numeric(values[key]) : null;
   const totals = object(stats?.attributes.totals);
-  const hoursRaw = valid(stats?.state) ? numeric(stats?.state) : null;
+  const measuredHours = valid(stats?.state) ? numeric(stats?.state) : null;
+  const hoursRaw = measuredHours !== null && measuredHours >= 0 ? measuredHours : null;
   const unit = stats?.attributes.unit_of_measurement;
   const hours = hoursRaw === null ? null : unit === 'h' ? hoursRaw : unit === 'min' ? hoursRaw / 60 : unit === 's' ? hoursRaw / 3600 : null;
   if (hoursRaw !== null && hours === null) diagnostics.push(issue('statistics-unit', 'Statistics have an unknown time unit; hours are not guessed.'));
-  const flowEntry = Object.values(hass.entities ?? {}).find(e => e.platform === DOMAIN && e.device_id === printer.id && e.translation_key === 'flow_factor' && !e.disabled_by);
+  const flowEntries = Object.values(hass.entities ?? {}).filter(e => e.platform === DOMAIN && e.device_id === printer.id && e.translation_key === 'flow_factor' && !e.disabled_by);
+  const flowEntry = flowEntries.length === 1 ? flowEntries[0] : undefined;
+  const count = (value: unknown) => { const n = numeric(value); return n !== null && Number.isInteger(n) && n >= 0 ? n : null; };
+  const totalJobs = count(totals.prints), completedJobs = count(totals.completed);
+  const inconsistentCounts = totalJobs !== null && completedJobs !== null && completedJobs > totalJobs;
+  if (inconsistentCounts) diagnostics.push(issue('statistics-counts', 'Completed prints exceed total attempts; completed count is hidden until the provider statistics are consistent.'));
   const flow = flowEntry && valid(hass.states[flowEntry.entity_id]?.state) ? numeric(hass.states[flowEntry.entity_id].state) : null;
   const model: PrinterModel = {
     device: printer.id, name: printer.name, version: version ?? null, entryId, online: live,
@@ -96,7 +102,7 @@ export function inspectPrinter(hass: HomeAssistant, device?: string): Inspection
     axes: ['x', 'y', 'z'].map(a => liveNumber(`toolhead_position_${a}`)),
     bed: { current: liveNumber('bed_temperature'), target: liveNumber('bed_target') },
     speed: liveNumber('print_speed'), flow: live ? flow : null, hours,
-    totalJobs: numeric(totals.prints), completedJobs: numeric(totals.completed)
+    totalJobs, completedJobs: inconsistentCounts ? null : completedJobs
   };
   return { printers, printer, model, diagnostics };
 }
@@ -105,7 +111,7 @@ export function inspectPrinter(hass: HomeAssistant, device?: string): Inspection
 const registryCache = new WeakMap<object, { source: unknown; promise: Promise<RegistryEntity[]> }>();
 export async function withRegistry(hass: HomeAssistant): Promise<HomeAssistant> {
   const own = Object.values(hass.entities ?? {}).filter(e => e.platform === DOMAIN);
-  if (own.length && own.some(e => e.translation_key) || !hass.callWS) return hass;
+  if (own.length && own.every(e => e.translation_key) || !hass.callWS) return hass;
   const key = hass.connection ?? hass;
   let cached = registryCache.get(key);
   if (!cached || cached.source !== hass.entities) {
