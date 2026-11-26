@@ -46,3 +46,18 @@ Completed: 22 unit tests and 21 Chromium tests; test-only download/local-cache l
 Checkpoint: TypeScript, all 22 unit tests and all 21 browser tests passed. Added unavailable/changed payloads, invalid statistics, duplicate roles, partial registry metadata, delayed registry/live-state ordering, second-printer scope, preview, cancellation and actual-provider popups at 360/768/1440px. Browser test command now builds first to prevent stale artifact testing. Current bundle: 73,303 bytes. Workflow YAML parsed successfully, permissions/actions checked. Local network probe passed against Ironoxx v2.4.1, HA Core 2026.11.3 and frontend 20261028.8, with no observed fingerprint drift. Pinned network download matched the reference checksum. These HA versions are observed baselines, not live-certified hosts. GitHub workflows themselves have not run.
 
 Camera finding/deviation: source inspection established that upstream disconnect omits WebRTC/HA-stream shutdown. Composed cards therefore use public transport-off options and retain MJPEG/still. A real-provider browser test verifies those options and its actual MJPEG image/timer cleanup using a simulated held image. No live stream was opened. See COMPATIBILITY.md for the exact limitation and live checklist. This intentionally narrows the earlier phase-3 cleanup conclusion; disconnect/timer evidence did not certify all transports.
+
+## Phase 7: optional features evaluated
+
+Core alpha is usable in the synthetic browser environment. Cooling automation, exact one-hour history, extra motion presets and additional artwork are deferred with reasons in FEATURE_PARITY.md; no companion integration is justified. Managed panel/style/popup choices and editable export provide initial customization. These optional features do not block this development release.
+
+Checkpoint: documentation/feature-ledger review, `git diff --check`, final local artifact verification and clean-source build reproduction are required for the local tag. There is no production deployment or public release. All implementation files are in the independent product; the original repositories and analysis reports remain read-only references.
+
+## Review handoff
+
+- Installable resource: `dist/snapmaker-u1-showcase.js`.
+- Local review archive and expanded contents: `artifacts/release/` (generated, Git-ignored). Build again with `npm run check`.
+- Browser screenshots: `artifacts/screenshots/`; README preview under `docs/`.
+- Current evidence: 22 unit + 21 Chromium tests; actual checksum-verified official frontend with synthetic HA state/helpers; exact allowlisted build/release inputs; repeated deterministic bundle/ZIP builds; source-fingerprint probe with no observed drift.
+- Remaining: actual HA/HACS installation, native create/settings/sections rendering, permissions, live telemetry/camera resources, app webview, upgrade/rollback/removal and separately authorized hardware-control safety checks. Detailed steps in COMPATIBILITY.md.
+- Local alpha only; no Git remote, production dashboard changes, printer commands, installed automations or public publication.
