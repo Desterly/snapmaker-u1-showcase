@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './test';
 import { readFile } from 'node:fs/promises';
 test.beforeEach(async({page})=>{await page.goto('/?provider=first');await page.waitForFunction(()=>(window as any).demo?.ready);});
 test('native strategy registers, generates all layouts and composes actual official panels',async({page})=>{

@@ -1,0 +1,26 @@
+{
+  "observedOn": "2026-11-25",
+  "frontendTag": "20261028.8",
+  "frontendFiles": {
+    "src/panels/lovelace/strategies/get-strategy.ts": "6962b930d6f536815b68c75e6e18f4d150963b91972f4f4f54f1abcb8b9cb884",
+    "src/panels/lovelace/strategies/types.ts": "e948f139418c86083804c389d4a308199e4bb7b751d4e68320b993e30c59b186",
+    "src/panels/lovelace/custom-card-helpers.ts": "cb0a0c743f2dfee99a36e3c27294686b81dd029a9518ed83ea5254c0ebceab4a",
+    "src/panels/lovelace/editor/dashboard-strategy-editor/dialogs/dialog-dashboard-strategy-editor.ts": "c14b17bd7298acc5faf355b3119692cbd0f2795552ba6d7055a492c1da3cc7e5"
+  },
+  "providerMarkers": {
+    "custom_components/snapmaker_u1_card/sensor.py": [
+      "head_states",
+      "active_head",
+      "entry_id",
+      "totals",
+      "slots",
+      "version"
+    ],
+    "frontend/src/card/card.js": [
+      "disconnectedCallback",
+      "clearInterval",
+      "_stopStream"
+    ]
+  },
+  "note": "Source fingerprints/marker baseline only, not live HA or semantic schema certification."
+}

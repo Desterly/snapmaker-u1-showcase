@@ -5,7 +5,7 @@
 <main id="cards"></main>
 <script type="module">
 import { fixture } from '/fixture.js';
-window.demo = { hass: fixture(), serviceCalls: [], disconnected: 0 };
+window.demo = { hass: fixture(), fixture, serviceCalls: [], disconnected: 0 };
 window.demo.hass.language = 'en'; window.demo.hass.locale = {language:'en',number_format:'comma_decimal'};
 window.demo.hass.config.currency = 'USD'; window.demo.hass.services = {snapmaker_u1_card:{machine_command:{}}};
 window.demo.hass.callService = async (...args) => { window.demo.serviceCalls.push(args); throw new Error('Synthetic preview: commands prohibited'); };

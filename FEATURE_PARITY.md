@@ -1,15 +1,27 @@
-# Feature ledger
+# Feature ledger — alpha.1
 
-| Capability | Product decision / status |
+| Capability | Implemented / evidence / limitation |
 |---|---|
-| Studio/Cutaway visual identity | Native vectors; no uncertain raster redistribution |
-| Spool colors, physical heads, XYZ, speed/flow | Shared normalized provider model; implementation tracked in status |
-| Accurate odometer | Explicit unit conversion and completed/total distinction; no fabricated fallback |
-| Popup controls | Compose current official sections; no dashboard lookup |
-| Full/Minimal/Maintenance | Native strategy and shared factory |
-| Current upstream features | Official full-card access, plus dedicated panels |
-| Old versioned aliases / private CSS | Deliberately removed |
-| Cooling blueprint | Optional phase 7 evaluation; not required for alpha |
-| One-hour chart | Deferred; official temperature chart is not claimed equivalent |
-| Extra motion presets | Deferred pending typed upstream capability; no raw sequences |
-| Studio PNG/photo | Excluded until asset-specific provenance is established |
+| Studio/Cutaway visual identity | Native vectors; attributed Reaper Cutaway, original Studio. Uncertain PNGs excluded; Studio is a diagram rather than the original photo |
+| Spool colors, material, temperature, filament-in-head | Live normalized role/device model; unknown values stay unknown; retained spool metadata labeled offline |
+| Physical mounted tool vs firmware selection | Exactly one `head_states: active` determines mount; separate selected indicator; conflicting mounts become unknown |
+| XYZ, configurable ranges, speed, flow | Live cards; ranges only affect display; renamed entities and multi-printer tests |
+| Odometer | Explicit hour units; completed vs total attempts; invalid counters suppressed; hide/re-enable regression tested |
+| Controls and filament popups | Configurable native modal with official sections; live forwarding, device scope, delayed resource/retry, Escape/close/reopen/reconnect tests |
+| Full / Minimal / Maintenance | Native strategy and visual editor, panel selection, native sections; actual HA creation UI remains to validate |
+| User customization | Managed options plus tested editable JSON export; importing into native HA raw editor remains live validation |
+| Current upstream controls and new features | Dedicated official sections plus complete official-card view; no copied v2.0 core |
+| Camera | Official MJPEG/still retained; WebRTC/HA streaming disabled through public options due to upstream 2.4.1 disconnect gap; live camera validation pending |
+| Themes / responsive sizing | Follow HA or choose light/dark; Chromium at 360/768/1440px; no card-mod; native HA sections/app webview pending |
+| Diagnostics | Missing integration/printer/selection, disabled/missing roles, changed payload/version, identity mismatch, offline, frontend/helper errors |
+| Distribution | Independent version, stable tags, HACS metadata, standalone JS, deterministic ZIP/checksums/licenses; actual HACS install pending unpublished remote |
+| Upstream maintenance | Pinned actual-provider browser tests; weekly/manual read-only candidate workflow, source fingerprints and actionable review gate; not yet run on GitHub |
+| Cooling blueprint | Evaluated and deferred: not needed for a usable core; automation requires separate lifecycle/firmware/safety validation. No automation installed |
+| One-hour history | Deferred: dedicated bounded recorder-query/history UX needs design and real HA validation. Official charts/history remain accessible, with no claim of exact one-hour equivalence |
+| Extra motion presets | Deferred: no raw sequences; retain official motion controls and safety paths. Add presets only through a supported upstream capability |
+| Additional dashboard customization | Basic panel/style/popup choices and editable export implemented; per-panel sizing/reordering is available after user-owned conversion, richer managed layout controls deferred |
+| Extra visualizations / photo assets | Optional future work; no uncertain asset redistribution |
+| Companion integration | Unnecessary for core; not introduced |
+| Old aliases, installation scripts, dashboard scraping | Deliberately omitted; original repositories and dashboards unchanged |
+
+Original symptom coverage: local tests show Tools & material updates from HA state, resolves renamed entities and distinguishes mounted/selected tools. Clicking the printer loads actual current official controls without a dashboard lookup. Those source/browser results resolve the old failure paths; the user's installed system has not been changed or retested.

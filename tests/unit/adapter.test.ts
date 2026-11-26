@@ -56,3 +56,45 @@ describe('configuration', () => {
     expect(() => normalizeConfig({ accent_color: 'url(bad)' })).toThrow();
   });
 });
+
+describe('contract and failure regression cases', () => {
+  it('distinguishes absent integration from configured-with-no-visible-printer',()=>{
+    expect(inspectPrinter({states:{},entities:{}}).diagnostics[0].code).toBe('integration-missing');
+    expect(inspectPrinter({states:{},entities:{},config:{components:['snapmaker_u1_card']}}).diagnostics[0].code).toBe('no-printer');
+  });
+  it('treats unavailable filament state as offline even with retained live attributes',()=>{
+    const h=fixture();h.states['sensor.renamed_1_filaments'].state='unavailable';
+    expect(inspectPrinter(h).model).toMatchObject({online:false,mounted:null,axes:[null,null,null]});
+  });
+  it('preserves unknown values and rejects nonfinite/invalid statistics',()=>{
+    const h=fixture();const machine=h.states['sensor.renamed_1_machine'].attributes.values as Record<string,unknown>;
+    machine.toolhead_position_x='unknown';machine.extruder_temperature=NaN;
+    h.states['sensor.renamed_1_statistics'].state='-10';
+    h.states['sensor.renamed_1_statistics'].attributes.totals={prints:2,completed:3};
+    expect(inspectPrinter(h).model).toMatchObject({axes:[null,100,20],hours:null,totalJobs:2,completedJobs:null});
+    expect(inspectPrinter(h).model?.heads[0].temperature).toBeNull();
+    h.states['sensor.renamed_1_statistics'].attributes.totals={prints:2.3,completed:-1};
+    expect(inspectPrinter(h).model).toMatchObject({totalJobs:null,completedJobs:null});
+  });
+  it('diagnoses unknown provider versions and changed payloads without guessing',()=>{
+    const h=fixture();h.states['sensor.renamed_1_files'].attributes.version='99.0.0';
+    h.states['sensor.renamed_1_machine'].attributes.values='changed';
+    h.states['sensor.renamed_1_filaments'].attributes.slots='changed';
+    h.states['sensor.renamed_1_filaments'].attributes.head_states=null;
+    const inspected=inspectPrinter(h);expect(inspected.diagnostics.map(d=>d.code)).toEqual(expect.arrayContaining(['provider-version','machine-contract','filament-contract']));
+    expect(inspected.model).toMatchObject({mounted:null,axes:[null,null,null]});
+  });
+  it('does not resolve duplicate role or flow entities arbitrarily',()=>{
+    const h=fixture();h.entities!['sensor.extra']={...h.entities!['sensor.renamed_1_machine'],entity_id:'sensor.extra'};
+    h.entities!['number.extra']={...h.entities!['number.renamed_1_flow_factor'],entity_id:'number.extra'};
+    expect(inspectPrinter(h).model?.axes).toEqual([null,null,null]);
+    expect(inspectPrinter(h).model?.flow).toBeNull();
+  });
+  it('enriches partially reduced metadata and rejects malformed registry responses',async()=>{
+    const h=fixture();const full=structuredClone(Object.values(h.entities!));delete h.entities!['sensor.renamed_1_filaments'].translation_key;
+    h.connection={};h.callWS=vi.fn().mockResolvedValue(full);
+    expect(inspectPrinter(await withRegistry(h)).model?.mounted).toBe(0);
+    expect(h.callWS).toHaveBeenCalledTimes(1);
+    h.connection={};h.callWS=vi.fn().mockResolvedValue({changed:true});await expect(withRegistry(h)).rejects.toThrow('response changed');
+  });
+});

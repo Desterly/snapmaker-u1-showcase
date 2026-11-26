@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './test';
 test.beforeEach(async ({ page }) => { await page.goto('/'); await page.waitForFunction(() => (window as any).demo?.ready); });
 test('both visualizations receive live updates and odometer re-enables', async ({ page }) => {
   const studio = page.locator('snapmaker-u1-showcase-studio');

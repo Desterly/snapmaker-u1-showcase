@@ -2,13 +2,13 @@
 
 An independent Home Assistant frontend for a live view of your Snapmaker U1. Studio and Cutaway show tools, material, physical mount, positions and usage. Tap the printer to open the current official Ironoxx controls. A native dashboard strategy creates Full, Minimal or Maintenance dashboards with a visual editor.
 
-**Development release: v0.1.0-alpha.1.** Locally tested in Chromium against the actual Ironoxx 2.4.1 frontend, using synthetic HA state and helpers. Real Home Assistant installation and camera streaming need validation. This repository has no remote and this alpha has not been published to HACS.
+**Development release: v0.1.0-alpha.1.** Locally tested in Chromium against the actual Ironoxx 2.4.1 frontend, using synthetic HA state and helpers. Real Home Assistant installation and camera streaming need validation. Composed cards use MJPEG/still; WebRTC/HA streaming is disabled pending upstream cleanup fixes. This repository has no remote and this alpha has not been published to HACS.
 
 ![Studio and Cutaway development preview](docs/preview.png)
 
 ## Install
 
-The intended published workflow is HACS Dashboard plugin → reload frontend → Settings / Dashboards / Add dashboard / Community dashboards / Snapmaker U1 Showcase → choose printer and layout. No YAML, custom image files, entity IDs, printer IP or third-party cards are required in a supported storage-mode installation.
+The intended published workflow is HACS Dashboard plugin → reload frontend → Settings / Dashboards / Add dashboard / Community dashboards / Snapmaker U1 Showcase → choose printer and layout. Reload an existing HA dashboard once to register its resources before opening the create dialog. No YAML, custom image files, entity IDs, printer IP or third-party cards are required in a supported storage-mode installation.
 
 Install/configure the official [Ironoxx integration](https://github.com/Ironoxx/ha-snapmaker-u1-card) separately. HACS does not install that prerequisite for Showcase. This alpha targets HA 2026.11+; that is an interface target, not a completed live certification.
 

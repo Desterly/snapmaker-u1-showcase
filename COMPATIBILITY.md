@@ -17,3 +17,28 @@ Provider-specific, runtime-validated contracts: registry translation keys; machi
 Do not call private Ironoxx methods, import its source modules, inspect its shadow DOM, or read private global version flags. An unknown provider version gets an explicit warning. Official controls remain the only control path.
 
 The latest release was checked at [Ironoxx 2.4.1](https://github.com/Ironoxx/ha-snapmaker-u1-card/releases/tag/v2.4.1). Upstream HACS metadata declares HA 2025.3 minimum; that does not establish Showcase's newer strategy/editor UI minimum.
+
+## Camera transport restriction in this alpha
+
+Source inspection found that Ironoxx 2.4.1's `frontend/src/card/card.js` disconnect path clears `_camTimer`, `_dispTimer`, its language listener and MJPEG image, but does not call its WebRTC/HA-stream stop paths. We cannot guarantee peer cleanup merely by detaching the card. Showcase therefore passes the public options `camera_webrtc: off` and `camera_ha_stream: off` to **all composed official cards**, including the full-card view. MJPEG/still viewing remains available through the provider. Low-latency WebRTC/RTSP-via-HA is deferred until upstream disconnection cleanup is fixed and verified. Some remote/RTSP-only setups may consequently lack a working camera view in Showcase alpha.
+
+This is a deliberate compatibility deviation to satisfy lifecycle ownership without private methods, provider copying or modifying upstream. A standalone official dashboard outside Showcase retains upstream's own transport behavior. A test inspects public config on the actual card, verifies its transport predicates and exercises its real MJPEG-image cleanup using a simulated held image. It does not open a real camera or certify live stream shutdown.
+
+## Automated maintenance
+
+`ci.yml` checks the pinned official bundle's exact SHA-256. `compatibility.yml` defines a weekly/manual read-only candidate run: detect latest stable Ironoxx, HA Core and HA frontend; fingerprint the strategy/types/editor/helper boundary; inspect source contract markers; test the actual latest provider with existing synthetic contracts; and fail with an actionable job summary/artifact if versions or source contracts need review. Rewritten same-version provider artifacts fail checksum review. No release, automatic manifest update or external message is created. These are local workflow definitions; GitHub has not run them and no remote is configured.
+
+`maintenance-baseline.json` records **observed** HA Core 2026.11.3 and frontend 20261028.8, not tested live versions. A no-drift report means only that the observed baseline has not changed. Browser tests cannot establish new backend schema semantics. Contract marker checks are early warnings; fixture review and live validation are still required before expanding compatibility.
+
+## Required live validation before production
+
+Use a separate test HA installation and dashboard; deployment and physical commands require separate authorization.
+
+1. Install the official integration 2.4.1 and validate its own dashboard first. Install the alpha resource using INSTALLATION.md; confirm no duplicate resource and no browser errors.
+2. Confirm the native Community dashboard choice and required visual editor on HA 2026.11+, create all three layouts, then reopen strategy settings. Confirm normal HACS/storage-mode resource ownership after a separately authorized remote exists.
+3. Test registry access as an administrator and as an ordinary user. Verify discovery with renamed entities, disabled entities and two printers; selection must stay scoped through every official panel/popup.
+4. Compare tools/material, physical mount versus selected tool, axis values, temperatures, hours and completed/total counts with actual provider state. Disconnect/reconnect telemetry and verify unknown/offline behavior, including retained material labels.
+5. Open/close/reopen controls and filament popups from differently named dashboards/views, use Escape/backdrop, switch devices, navigate away and edit previews. Inspect camera network connections and timers while closing/navigating. Test supported MJPEG/still viewing locally and remotely; WebRTC/HA streaming is intentionally disabled in this alpha.
+6. Check native sections layout at mobile/tablet/desktop widths, light/dark themes, accessible focus and a companion-app webview. Only standalone Chromium layout was exercised locally.
+7. Export editable configuration, import into a new user-owned dashboard, edit individual cards and confirm the managed dashboard is unchanged. Validate upgrade, cache reload, rollback and complete removal on the test instance.
+8. With separate authorization, verify representative official control confirmations and safety behavior on hardware. Local tests intentionally issue no physical commands. No hardware-control claim is made by this alpha.

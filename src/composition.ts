@@ -7,7 +7,9 @@ export interface OfficialConfig { device?: string; sections?: string[]; full?: b
 export function officialCardConfig(device: string, sections?: string[], full = false): Record<string, unknown> {
   if (!device) throw new Error('Choose a printer before opening official controls.');
   const show = sections ? normalizeConfig({ popup: { controls: sections } }).popup.controls : undefined;
-  return { type: `custom:${full ? FULL_CARD : SECTION_CARD}`, device, ...(full ? {} : { show: show ?? ['job'] }) };
+  // 2.4.1 disconnect clears MJPEG/timers but does not stop WebRTC/HA streams.
+  // Restrict transports through public options until upstream cleanup is verified.
+  return { type: `custom:${full ? FULL_CARD : SECTION_CARD}`, device, camera_webrtc: 'off', camera_ha_stream: 'off', ...(full ? {} : { show: show ?? ['job'] }) };
 }
 export async function waitForElement(tag: string, signal: AbortSignal, milliseconds = 5000): Promise<void> {
   if (signal.aborted) throw new DOMException('Card closed', 'AbortError');

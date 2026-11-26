@@ -1,0 +1,47 @@
+name: Scheduled upstream compatibility review
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/browsers
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Detect stable provider and HA interface drift
+        run: node scripts/compatibility-probe.mjs
+      - name: Fetch actual latest stable official frontend into test-only cache
+        run: node scripts/prepare-provider.mjs --latest
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise candidate frontend with existing source-shaped contracts
+        run: npm run test:browser
+        env:
+          SHOWCASE_CANDIDATE: '1'
+      - name: Require explicit review for observed version or contract changes
+        run: |
+          node -e "const report = require('./artifacts/compatibility/probe.json'); if (report.changes.length) { console.error(report.changes.join('\n')); process.exit(1); }"
+      - name: Actionable review record and browser traces
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: compatibility-review
+          path: |
+            artifacts/compatibility/
+            artifacts/screenshots/
+            test-results/
+          retention-days: 30
+# No publish, registry update, compatibility-manifest mutation or external notification.
