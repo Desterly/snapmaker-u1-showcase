@@ -2,6 +2,7 @@ import { DiagnosticCard } from './components/diagnostics';
 import { VERSION, FULL_CARD, SECTION_CARD } from './config';
 import { ShowcaseCard, CutawayCard } from './cards/showcase-card';
 import { ShowcaseEditor } from './editor';
+import { LayoutCard } from './cards/layout-card';
 import { OfficialCard } from './composition';
 import { ShowcaseStrategy, StrategyEditor } from './strategy';
 
@@ -13,6 +14,7 @@ define('snapmaker-u1-showcase-studio', ShowcaseCard);
 define('snapmaker-u1-showcase-cutaway', CutawayCard);
 define('snapmaker-u1-showcase-editor', ShowcaseEditor);
 define('snapmaker-u1-showcase-official', OfficialCard);
+define('snapmaker-u1-showcase-layout', LayoutCard);
 define('snapmaker-u1-showcase-strategy-editor', StrategyEditor);
 define('ll-strategy-dashboard-snapmaker-u1-showcase', ShowcaseStrategy);
 window.customStrategies ??= [];

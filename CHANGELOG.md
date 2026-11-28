@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.0-alpha.2 — 28 November 2026
+
+- Replace the sparse overview with a full-width, dark/orange workspace: header, aligned tools/camera/job cards and filament/motion controls beneath.
+- Reference Reaper's original Studio image externally, with live spool tint, tool/temperature labels and automatic vector fallback. No raster or old frontend bundle is distributed.
+- Add read-only job preview/progress/layers/time summary; all operations still use official cards and confirmations.
+- Add compact/comfortable density, Showcase/standard presentation and image URL options to the native editor. Forward appearance/accent through public upstream config/theme tokens.
+- Preserve native-section editing via snapshot export; correct standard hero column span.
+- Version the resource cache as alpha.2 and extend local UI, discovery/model, export and packaging regression coverage.
+
+No deployment or printer commands performed. Existing alpha.1 release/tag remains intact.
+
 ## 0.1.0-alpha.1 — 25 November 2026
 
 Initial independent frontend development release:

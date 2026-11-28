@@ -16,11 +16,15 @@ window.loadCardHelpers = async () => ({ createCardElement: config => {
   el.setConfig(config); return el;
 } });
 const params = new URLSearchParams(location.search);
+window.demo.presentation={printer_image:'/studio-reference.png'};
 if (params.get('provider')==='first') await import('/provider.js');
 await import('/showcase.js');
-for (const type of ['studio','cutaway']) {
+if(params.get('workspace')==='1'){
+  document.body.style.padding='0';document.querySelector('header').style.display='none';document.querySelector('#cards').style.display='block';document.querySelector('#cards').style.maxWidth='none';
+  const card=document.createElement('snapmaker-u1-showcase-layout');card.setConfig({device:'device-1',appearance:params.get('appearance') || 'dark',...window.demo.presentation});card.hass=window.demo.hass;document.querySelector('#cards').append(card);
+} else for (const type of ['studio','cutaway']) {
   const card = document.createElement('snapmaker-u1-showcase-'+type);
-  card.setConfig({device:'device-1'}); card.hass = window.demo.hass; document.querySelector('#cards').append(card);
+  card.setConfig({device:'device-1',...window.demo.presentation}); card.hass = window.demo.hass; document.querySelector('#cards').append(card);
 }
 document.querySelector('#theme').onclick = () => document.body.classList.toggle('dark');
 window.demo.refresh = () => document.querySelectorAll('#cards > *').forEach(card=>card.hass={...window.demo.hass});

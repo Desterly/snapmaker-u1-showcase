@@ -12,12 +12,42 @@ HACS owns the Showcase resource in normal storage mode. Ironoxx owns its own res
 
 The release is installable as a local custom resource on a **test** Home Assistant instance. This is the development exception to the normal HACS workflow, since publishing is not authorized.
 
-1. Build with `npm ci && npm run check`, or use the supplied unpacked release under `artifacts/release/v0.1.0-alpha.1/`. Check `SHA256SUMS` (for example, `sha256sum -c SHA256SUMS` inside that directory).
-2. Copy **only** `snapmaker-u1-showcase.js` into the test instance's `/config/www/snapmaker-u1-showcase/`. There are no separate image assets. Keep accompanying license notices with your copy.
-3. In the test instance's dashboard Resources UI, add `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.1` as **JavaScript module**. Keep the official Ironoxx integration resource registered as well. A resource reload/full browser reload loads the new constructors.
+1. Build with `npm ci && npm run check`, or use the supplied unpacked release under `artifacts/release/v0.1.0-alpha.2/`. Check `SHA256SUMS` (for example, `sha256sum -c SHA256SUMS` inside that directory).
+2. Copy **only** `snapmaker-u1-showcase.js` into the test instance's `/config/www/snapmaker-u1-showcase/`. No image files need to be copied for the default presentation. Studio references the pinned Reaper image over HTTPS; you can use your existing local image as described below. Keep accompanying license notices with your copy.
+3. In the test instance's dashboard Resources UI, add `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.2` as **JavaScript module**. Keep the official Ironoxx integration resource registered as well. A resource reload/full browser reload loads the new constructors.
 4. Create a new Community dashboard as above. Review diagnostics and the live checklist before any physical-printer control. No part of this installation is performed by this repository's scripts.
 
 The ZIP is a review/install archive; it is not the newer HA 2026.12-only frontend ZIP installation format. Future HACS releases should attach the standalone JS file with its exact name. This project uses standard `dist/` plugin discovery and `hacs.json`, without requiring that newer format.
+
+
+## Upgrade alpha.1 to the redesigned alpha.2
+
+Replace the Showcase JS resource with `dist/snapmaker-u1-showcase.js` from this release and change the local resource URL to `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.2`. Fully reload the browser to replace registered constructors. No HA backend restart is needed for this frontend update. Existing strategy options are retained; use this at the **dashboard root**, with no `views:` wrapper:
+
+```yaml
+title: Snapmaker U1 Showcase
+strategy:
+  type: custom:snapmaker-u1-showcase
+  dashboard_style: showcase
+  visualization: studio
+  layout: full
+  appearance: dark
+  density: compact
+```
+
+This gives the dark, three-column workspace with a header, compact tools/photo card, camera, read-only job summary, filament management and motion controls. Tablets use two columns; phones stack cards. Official sections keep their own internal layout and safety messages. `dashboard_style: standard` retains native sections, with the oversized two-column hero span corrected. `density: comfortable` restores larger Tools & material details. The visual editor includes these settings.
+
+### Reaper's Studio image
+
+The default photo is referenced directly from Reaper2507’s pinned repository revision, recorded with its checksum in `external-assets.json`. It is an image resource only; no old frontend JS is loaded. This avoids redistributing raster bytes whose asset-specific origin remains unverified. It requires browser access to `raw.githubusercontent.com`. On an image error, the built-in vector appears automatically; local telemetry and controls continue.
+
+If the original image is already installed from Reaper, add this under `strategy` to use that local copy:
+
+```yaml
+  printer_image: /local/media/snapmaker-u1/showcase/studio.png
+```
+
+That is the path used by the original Reaper source; confirm it exists on your instance. For another image, use a `/local/...` or HTTP(S) URL in the visual editor. Spool masks/anchor positions are calibrated for Reaper’s 1536×1024 Studio image, so arbitrary images may need different overlays. Set `printer_image: ""` for the bundled vector without an external image dependency. Cutaway always uses the vector. Neither the image nor the copied Reaper frontend is shipped in the JS/ZIP.
 
 ## YAML-managed resources
 
@@ -35,9 +65,9 @@ This is an advanced exception, not the normal installation workflow. No entity I
 
 ## Managed settings and optional customization
 
-A managed dashboard regenerates its card configuration when loaded and when the relevant registries change. Edit its strategy settings to choose layout, panels, style, theme, limits or popup sections. Live state updates go directly to the cards; they do not regenerate the whole dashboard. Empty panel selection restores layout defaults. Axis limits affect visualization only, never printer travel limits.
+The Showcase workspace owns its responsive layout and appearance inside a documented native panel view. A managed dashboard regenerates its card configuration when loaded and when the relevant registries change. Edit its strategy settings to choose layout, panels, style, theme, limits or popup sections. Live state updates go directly to the cards; they do not regenerate the whole dashboard. Empty panel selection restores layout defaults. Axis limits affect visualization only, never printer travel limits.
 
-To own and edit individual cards, open Showcase's strategy settings and choose **Download editable dashboard**. This downloads plain dashboard JSON with no strategy. Create a **separate empty, user-controlled dashboard** and replace that new dashboard's Raw configuration with the downloaded JSON (JSON is valid YAML); save and edit its cards normally. This optional conversion uses the raw editor once. It does not affect the original managed dashboard or any existing dashboard. The exported configuration still depends on the Showcase resource and official Ironoxx cards. It stops receiving generated layout changes; ordinary live state/provider updates continue. Confirm native “Take control” behavior in the host version before relying on it; snapshot export is the explicit supported conversion fallback.
+To own and edit individual cards, open Showcase's strategy settings and choose **Download editable dashboard**. This downloads plain dashboard JSON with no strategy. Create a **separate empty, user-controlled dashboard** and replace that new dashboard's Raw configuration with the downloaded JSON (JSON is valid YAML); save and edit its cards normally. The export uses native sections with individual cards so HA can edit them; it does not preserve the managed full-width shell exactly. This optional conversion uses the raw editor once. It does not affect the original managed dashboard or any existing dashboard. The exported configuration still depends on the Showcase resource and official Ironoxx cards. It stops receiving generated layout changes; ordinary live state/provider updates continue. Confirm native “Take control” behavior in the host version before relying on it; snapshot export is the explicit supported conversion fallback.
 
 ## Upgrades, rollback and removal
 

@@ -98,3 +98,21 @@ describe('contract and failure regression cases', () => {
     h.connection={};h.callWS=vi.fn().mockResolvedValue({changed:true});await expect(withRegistry(h)).rejects.toThrow('response changed');
   });
 });
+
+it('normalizes read-only job data without inventing units or leaking between printers',()=>{
+  const h=fixture(2);h.states['sensor.renamed_2_machine'].attributes.values={progress:40,filename:'other.gcode',current_layer:2,total_layer:10,print_duration:120};
+  h.states['sensor.renamed_2_machine'].attributes.attrs={print_duration:{unit_of_measurement:'s'}};
+  expect(inspectPrinter(h,'device-1').model?.job).toMatchObject({progress:74.1,filename:'Workshop_sample.gcode',elapsedMinutes:83,remainingMinutes:25,thumbnail:'/preview-model.svg'});
+  expect(inspectPrinter(h,'device-2').model?.job).toMatchObject({progress:40,filename:'other.gcode',elapsedMinutes:2,thumbnail:null});
+  h.states['sensor.renamed_2_machine'].attributes.attrs={};
+  expect(inspectPrinter(h,'device-2').model?.job.elapsedMinutes).toBeNull();
+  h.states['sensor.renamed_2_filaments'].attributes.live=false;
+  expect(inspectPrinter(h,'device-2').model?.job).toMatchObject({progress:null,filename:null,elapsedMinutes:null,remainingMinutes:null,thumbnail:null});
+});
+it('validates display-only images and new presentation settings',()=>{
+  expect(normalizeConfig({}).dashboard_style).toBe('showcase');expect(normalizeConfig({}).density).toBe('compact');
+  expect(()=>normalizeConfig({printer_image:'javascript:alert(1)'})).toThrow();
+  expect(()=>normalizeConfig({printer_image:'/\"><script>bad</script>'})).toThrow();
+  expect(normalizeConfig({printer_image:'/local/studio.png'}).printer_image).toBe('/local/studio.png');
+  expect(normalizeConfig({printer_image:''}).printer_image).toBe('');
+});

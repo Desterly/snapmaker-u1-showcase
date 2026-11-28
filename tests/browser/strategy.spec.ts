@@ -6,7 +6,7 @@ test('native strategy registers, generates all layouts and composes actual offic
   const result=await page.evaluate(async()=>{
     const strategy=customElements.get('ll-strategy-dashboard-snapmaker-u1-showcase') as any;
     const outputs=[];
-    for(const layout of ['full','minimal','maintenance'])outputs.push(await strategy.generate({device:'device-1',layout},(window as any).demo.hass));
+    for(const layout of ['full','minimal','maintenance'])outputs.push(await strategy.generate({device:'device-1',layout,dashboard_style:'standard'},(window as any).demo.hass));
     const full=outputs[0];
     for(const config of full.views.flatMap((v:any)=>v.sections.flatMap((s:any)=>s.cards)).filter((c:any)=>c.type==='custom:snapmaker-u1-showcase-official')){
       const element=document.createElement('snapmaker-u1-showcase-official') as any;element.setConfig(config);element.hass=(window as any).demo.hass;document.body.append(element);

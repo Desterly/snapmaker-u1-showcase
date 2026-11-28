@@ -1,3 +1,20 @@
+# Current release — 0.1.0-alpha.2
+
+28 November 2026: redesigned following the user's live alpha.1 screenshot and request for Reaper's visual style. User reported alpha.1 functional in HA; alpha.2 itself remains locally verified and is not deployed by this work.
+
+- Full-width documented HA panel view with an owned responsive CSS grid, dark/orange header and three equal desktop columns; two columns on tablets and stacked mobile cards.
+- Compact Tools & material, Reaper's pinned external Studio image, attributed spool tint/temperature/tool overlays, and automatic vector fallback. The original raster is neither embedded nor included in the release. Existing local image paths are configurable.
+- Read-only job summary with model preview, progress, layers, elapsed/remaining/finish time. Values come from normalized provider contracts with explicit units and unknown states, not inferred estimates. Camera and all operations remain in official cards; their internal layout/safety notices are preserved.
+- Filament and motion controls included beneath the overview. Native sections remain available; exported user-owned snapshots contain individual native cards rather than the managed full-width shell.
+- Visual editor adds presentation, density and Studio image URL. Appearance/accent are forwarded through public provider options and HA/Material theme tokens. No private provider selectors/methods, copied provider code, new printer polling or raw commands.
+- Compatibility adapter 1.1.0 records optional job roles. Independent resource version alpha.2; alpha.1 tag/release remains available for rollback.
+
+Validation: 26 unit tests and 27 Chromium browser tests passed using the actual checksum-verified Ironoxx 2.4.1 bundle, synthetic HA helpers/state/camera/model, and test-only cached Studio raster. The final factory theme-forwarding, tablet spacing and documentation-preview changes were included in the final 27-case browser pass. Screenshots were inspected at desktop/mobile sizes. External image URL returned HTTP 200. The final checkpoint below records type checking, the build-input allowlist, release-file/checksum verification and repeated build/ZIP reproducibility. These checks do not certify live camera transport or hardware actions.
+
+Remaining review: copy the new JS to the user's HA resource, update its cache query to alpha.2, fully reload and review the same dashboard with `appearance: dark` and `dashboard_style: showcase`. This deployment is not performed automatically. See INSTALLATION.md and examples/dashboard.yaml. Optional photo hosting requires browser access to GitHub or a working local image path; vector fallback stays usable without either. Existing WebRTC/HA-stream restriction remains.
+
+---
+
 # Implementation status — 0.1.0-alpha.1
 
 ## Phase 0: architectural foundation
@@ -69,3 +86,9 @@ A fresh `git archive` export of e13eecf installed all 50 locked packages with `n
 Reference preservation was verified after implementation: Ironoxx HEAD remains `94ee75ea286a7e5d126365e34885068c7c7e3b19`; Reaper HEAD remains `724a7c9d4b9763eeb4d4514b5a0303a717044c57`. Both working trees and indexes are clean. Migration report SHA-256 remains `52af2af3facef5033c9ccb3fee405ad56a89312ca3c30e78f0384209ebd299db`; architecture evaluation remains `face9ad5a1af4410ed615535f8f6ee131f12dc8fbf5993021e43045e9bf862b3`.
 
 Final project delivery excludes test-only provider caches and dependency directories. `npm ci` restores dependencies; `prepare-provider.mjs` prepares the ignored external fixture when browser tests are needed. Release artifacts and screenshots are retained locally. No remote is configured.
+
+## Alpha.2 final release checkpoint
+
+`npm run check` passed strict TypeScript, 26 unit tests, 30-input build provenance allowlist, two identical bundle/ZIP builds and exact 23-file archive/checksum verification. Final browser suite: 27/27 passed. Workflow YAML and dashboard-root YAML parsed successfully. The pinned external Studio download matched its recorded SHA-256; the extended compatibility probe reported no baseline drift. Bundle: 96,925 bytes, SHA-256 `fbae26e7c9bc15c06321eb73bf7f21354a2301e89c039cfb1d276481a6d15fdf`.
+
+Read-only references remain clean at Reaper `724a7c9d4b9763eeb4d4514b5a0303a717044c57` and Ironoxx `94ee75ea286a7e5d126365e34885068c7c7e3b19`. This release has no remote publication, HA deployment or physical-printer commands. The local alpha.2 archive is regenerated after this documentation checkpoint; no code changes follow it.

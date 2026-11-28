@@ -1,5 +1,6 @@
 [
   "compatibility.json",
+  "external-assets.json",
   "node_modules/@lit/reactive-element/css-tag.js",
   "node_modules/@lit/reactive-element/reactive-element.js",
   "node_modules/lit-element/lit-element.js",
@@ -13,6 +14,7 @@
   "node_modules/lit/directives/keyed.js",
   "node_modules/lit/directives/unsafe-svg.js",
   "node_modules/lit/index.js",
+  "src/cards/layout-card.ts",
   "src/cards/showcase-card.ts",
   "src/components/diagnostics.ts",
   "src/components/provider-element.ts",
@@ -23,6 +25,7 @@
   "src/editor.ts",
   "src/graphics/cutaway.ts",
   "src/graphics/format.ts",
+  "src/graphics/studio-photo.ts",
   "src/graphics/studio.ts",
   "src/index.ts",
   "src/strategy.ts"

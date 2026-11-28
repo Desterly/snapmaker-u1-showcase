@@ -26,6 +26,7 @@ jobs:
         run: node scripts/compatibility-probe.mjs
       - name: Fetch actual latest stable official frontend into test-only cache
         run: node scripts/prepare-provider.mjs --latest
+      - run: node scripts/prepare-preview.mjs
       - run: npx playwright install --with-deps chromium
       - name: Exercise candidate frontend with existing source-shaped contracts
         run: npm run test:browser

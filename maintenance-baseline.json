@@ -20,6 +20,14 @@
       "disconnectedCallback",
       "clearInterval",
       "_stopStream"
+    ],
+    "custom_components/snapmaker_u1_card/machine_status.py": [
+      "\"progress\"",
+      "\"filename\"",
+      "\"print_duration\"",
+      "unit_of_measurement=\"min\"",
+      "\"current_layer\"",
+      "\"total_layer\""
     ]
   },
   "note": "Source fingerprints/marker baseline only, not live HA or semantic schema certification."

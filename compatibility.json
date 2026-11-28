@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "adapterVersion": "1.0.0",
+  "adapterVersion": "1.1.0",
   "provider": "snapmaker_u1_card",
   "homeAssistant": {
     "minimum": "2026.11.0",
@@ -23,5 +23,10 @@
     "statistics",
     "files"
   ],
-  "policy": "Exact tested provider versions only; unknown versions retain official-card access with diagnostic warnings. No direct printer commands."
+  "policy": "Exact tested provider versions only; unknown versions retain official-card access with diagnostic warnings. No direct printer commands.",
+  "optionalRoles": [
+    "remaining",
+    "finish",
+    "thumbnail"
+  ]
 }

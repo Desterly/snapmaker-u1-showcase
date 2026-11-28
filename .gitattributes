@@ -1,0 +1,2 @@
+# Generated Lit template literals intentionally contain whitespace inside strings.
+dist/snapmaker-u1-showcase.js -whitespace

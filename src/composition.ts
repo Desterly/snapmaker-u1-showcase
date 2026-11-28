@@ -1,15 +1,15 @@
 import { LitElement, html, css } from 'lit';
-import { FULL_CARD, SECTION_CARD, normalizeConfig } from './config';
+import { FULL_CARD, SECTION_CARD, normalizeConfig, type ShowcaseConfig } from './config';
 import type { CardElement, HomeAssistant } from './types';
 import { discoverPrinters } from './data/ironoxx';
 
-export interface OfficialConfig { device?: string; sections?: string[]; full?: boolean }
-export function officialCardConfig(device: string, sections?: string[], full = false): Record<string, unknown> {
+export interface OfficialConfig { device?: string; sections?: string[]; full?: boolean; appearance?: ShowcaseConfig['appearance']; accent_color?: string; compact?: boolean; camera_height?: number }
+export function officialCardConfig(device: string, sections?: string[], full = false, options: OfficialConfig = {}): Record<string, unknown> {
   if (!device) throw new Error('Choose a printer before opening official controls.');
   const show = sections ? normalizeConfig({ popup: { controls: sections } }).popup.controls : undefined;
   // 2.4.1 disconnect clears MJPEG/timers but does not stop WebRTC/HA streams.
   // Restrict transports through public options until upstream cleanup is verified.
-  return { type: `custom:${full ? FULL_CARD : SECTION_CARD}`, device, camera_webrtc: 'off', camera_ha_stream: 'off', ...(full ? {} : { show: show ?? ['job'] }) };
+  return { type: `custom:${full ? FULL_CARD : SECTION_CARD}`, device, camera_webrtc: 'off', camera_ha_stream: 'off', state_accent: false, ...(options.accent_color ? {accent_color: options.accent_color} : {}), ...(options.compact ? {compact: true} : {}), ...(options.camera_height ? {camera_height: options.camera_height, camera_fit: 'cover'} : {}), ...(full ? {} : { show: show ?? ['job'] }) };
 }
 export async function waitForElement(tag: string, signal: AbortSignal, milliseconds = 5000): Promise<void> {
   if (signal.aborted) throw new DOMException('Card closed', 'AbortError');
@@ -35,12 +35,16 @@ export class OfficialCard extends LitElement {
   private _preview = false;
   private error = '';
   private loading = true;
-  static override styles = css`:host{display:block;min-width:0}.status{font:13px/1.6 system-ui;padding:16px;border:1px solid var(--divider-color,#ddd);border-radius:12px;color:var(--primary-text-color,#253244)}button{font:inherit;color:inherit;background:transparent;border:1px solid var(--divider-color,#bbb);border-radius:8px;padding:7px 12px;cursor:pointer}#host{min-width:0}`;
+  static override styles = css`:host{display:block;min-width:0}.status{font:13px/1.6 system-ui;padding:16px;border:1px solid var(--divider-color,#ddd);border-radius:12px;color:var(--primary-text-color,#253244)}button{font:inherit;color:inherit;background:transparent;border:1px solid var(--divider-color,#bbb);border-radius:8px;padding:7px 12px;cursor:pointer}#host{min-width:0}:host([appearance=dark]){--primary-text-color:#ede9e4;--secondary-text-color:#a6a19b;--ha-card-background:#1c1c1c;--card-background-color:#1c1c1c;--secondary-background-color:#242424;--divider-color:#353535;--ha-card-border-color:transparent;--ha-card-border-radius:10px;--md-sys-color-surface:#1c1c1c;--md-sys-color-surface-container:#1c1c1c;--md-sys-color-surface-container-high:#262626;--md-sys-color-surface-container-highest:#303030;--md-sys-color-on-surface:#ede9e4;--md-sys-color-on-surface-variant:#a6a19b;--md-sys-color-outline-variant:#353535}:host([appearance=light]){--primary-text-color:#242321;--secondary-text-color:#706d69;--ha-card-background:#fff;--card-background-color:#fff;--secondary-background-color:#f2f1ef;--divider-color:#dedbd7;--md-sys-color-surface:#fff;--md-sys-color-surface-container:#f6f5f3;--md-sys-color-surface-container-high:#eceae7;--md-sys-color-on-surface:#242321;--md-sys-color-on-surface-variant:#706d69;--md-sys-color-outline-variant:#dedbd7}`;
   set configuration(config: OfficialConfig) { this.setConfig(config); }
   setConfig(config: OfficialConfig): void {
     if (!config || typeof config !== 'object') throw new Error('Official card composition needs configuration.');
     if (config.sections) normalizeConfig({ popup: { controls: config.sections } });
-    this.config = { device: config.device, sections: config.sections ? [...config.sections] : undefined, full: config.full === true };
+    const style = normalizeConfig({ appearance: config.appearance ?? 'theme', accent_color: config.accent_color ?? '#ff5b43' });
+    this.config = { device: config.device, sections: config.sections ? [...config.sections] : undefined, full: config.full === true,
+      appearance: style.appearance, accent_color: style.accent_color, compact: config.compact === true,
+      camera_height: typeof config.camera_height === 'number' && Number.isFinite(config.camera_height) ? Math.max(160,Math.min(600,config.camera_height)) : undefined };
+    this.setAttribute('appearance', style.appearance);
     this.ensureChild();
   }
   set hass(value: HomeAssistant) {
@@ -71,8 +75,10 @@ export class OfficialCard extends LitElement {
     const printers = discoverPrinters(this._hass);
     const device = this.config.device ?? (printers.length === 1 ? printers[0].id : undefined);
     if (!device) { this.error = 'Choose one configured Ironoxx printer in the visual editor before composing controls.'; this.loading = false; this.requestUpdate(); return; }
-    const config = officialCardConfig(device, this.config.sections, this.config.full);
+    const config = officialCardConfig(device, this.config.sections, this.config.full, this.config);
     const key = JSON.stringify(config);
+    this.style.setProperty('--primary-color', this.config.accent_color ?? '#ff5b43');
+    this.style.setProperty('--md-sys-color-primary', this.config.accent_color ?? '#ff5b43');
     if (key === this.key) return;
     this.key = key; this.controller?.abort(); this.child?.remove(); this.child = undefined;
     this.loading = true; this.error = ''; this.requestUpdate();

@@ -18,3 +18,12 @@ it('does not allow malicious provider colors or materials into SVG', () => {
   expect(model.heads[0].color).toBeNull();
   expect(studioDiagram(model)).not.toContain('<script>'); expect(cutawayDiagram(model)).not.toContain('onload=');
 });
+
+it('photo overlays tint only spool masks and escape image attributes',async()=>{
+  const {studioPhotoOverlay}=await import('../../src/graphics/studio-photo');
+  const model=inspectPrinter(fixture()).model!;
+  const svg=studioPhotoOverlay(model,'/local/studio.png?x="bad"&y=1');
+  expect(svg).toContain('feColorMatrix');expect(svg).toContain('studio-mask-0');
+  expect(svg).toContain('x=&quot;bad&quot;&amp;y=1');expect(svg).not.toContain('x="bad"');
+  expect(svg).toContain('T0 mounted');
+});

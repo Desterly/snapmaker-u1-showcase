@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "studio": {
+    "url": "https://raw.githubusercontent.com/Reaper2507/snapmaker-u1-homeassistant/724a7c9d4b9763eeb4d4514b5a0303a717044c57/homeassistant/www/studio.png",
+    "sha256": "ae68215f4e90ccf6c2ad349756c889e557b3c208cf3ea2837dc28d714cfbca9e",
+    "source": "https://github.com/Reaper2507/snapmaker-u1-homeassistant",
+    "copyright": "Reaper2507 & Contributors",
+    "repositoryLicense": "MIT",
+    "distribution": "External image reference only. Raster is not embedded or included in release files. Asset-specific origin remains unverified; vector fallback is bundled."
+  }
+}

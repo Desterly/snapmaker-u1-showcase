@@ -60,6 +60,7 @@ export interface PrinterModel {
   heads: Head[]; mounted: number | null; selected: number | null;
   axes: (number | null)[]; bed: { current: number | null; target: number | null };
   speed: number | null; flow: number | null;
+  job: { filename: string | null; progress: number | null; layer: number | null; totalLayers: number | null; elapsedMinutes: number | null; remainingMinutes: number | null; eta: string | null; thumbnail: string | null };
   hours: number | null; totalJobs: number | null; completedJobs: number | null;
 }
 export interface Diagnostic { code: string; message: string; level: 'info' | 'warning' | 'error' }

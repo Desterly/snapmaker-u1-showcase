@@ -9,7 +9,7 @@ export class StrategyEditor extends ShowcaseEditor {
     if (!this.hass || this.exporting) return;
     this.exporting = true;
     try {
-      const dashboard = await generateDashboard(this.config, this.hass);
+      const dashboard = await generateDashboard(this.config, this.hass, true);
       if (!dashboard.views.some(v => v.path === 'upstream')) throw new Error('Choose a configured printer before exporting.');
       const url = URL.createObjectURL(new Blob([JSON.stringify(dashboard, null, 2) + '\n'], { type: 'application/json' }));
       const link = document.createElement('a'); link.href = url; link.download = 'snapmaker-u1-showcase-dashboard.json'; link.click();

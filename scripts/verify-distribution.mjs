@@ -6,7 +6,7 @@ const hacs = JSON.parse(await readFile('hacs.json','utf8'));
 const inputs = JSON.parse(await readFile('dist/build-inputs.json','utf8'));
 const runtime = /^node_modules\/(lit|lit-element|lit-html|@lit\/reactive-element)\//;
 assert(inputs.length > 10);
-for (const input of inputs) assert(input === 'compatibility.json' || input.startsWith('src/') || runtime.test(input), `Unexpected build input: ${input}`);
+for (const input of inputs) assert(['compatibility.json','external-assets.json'].includes(input) || input.startsWith('src/') || runtime.test(input), `Unexpected build input: ${input}`);
 const artifact = await readFile('dist/snapmaker-u1-showcase.js','utf8');
 assert(artifact.includes(`Showcase ${pkg.version}`));
 assert(!artifact.includes('sourceMappingURL='));
@@ -23,4 +23,4 @@ for(const file of files.filter(f=>f.endsWith('.ts'))) {
   assert(!/\bfetch\s*\(|XMLHttpRequest|WebSocket\s*\(|\._(?:cfg|ents|collect|command|tickCamera)\b/.test(source), `Review forbidden network/private-provider access: ${file}`);
   assert(!/from\s*['"][^'"]*(?:ha-snapmaker|\.cache|frontend\/src)/.test(source),`Provider import: ${file}`);
 }
-console.log(`Distribution verified: ${inputs.length} allowlisted build inputs; only Showcase, compatibility metadata and Lit. No provider bundle or control implementation.`);
+console.log(`Distribution verified: ${inputs.length} allowlisted build inputs; only Showcase source, product metadata and Lit. No provider bundle or control implementation.`);

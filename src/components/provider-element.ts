@@ -29,6 +29,9 @@ export class ProviderElement extends LitElement {
     this.refreshProvider();
   }
   get hass(): HomeAssistant | undefined { return this._hass; }
+  protected get providerHass(): HomeAssistant | undefined {
+    return this._hass ? { ...this._hass, entities: this.registryEntities ?? this._hass.entities } : undefined;
+  }
   protected refreshProvider(): void {
     if (this._hass) this.inspection = inspectPrinter({ ...this._hass, entities: this.registryEntities ?? this._hass.entities }, this.selectedDevice);
     this.requestUpdate();

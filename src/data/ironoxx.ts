@@ -1,5 +1,5 @@
 import compatibility from '../../compatibility.json';
-import { DOMAIN } from '../config';
+import { DOMAIN, imageUrl } from '../config';
 import type { HomeAssistant, RegistryEntity, Printer, Inspection, Diagnostic, PrinterModel, Role } from '../types';
 
 export const object = (v: unknown): Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {};
@@ -84,6 +84,18 @@ export function inspectPrinter(hass: HomeAssistant, device?: string): Inspection
   const inconsistentCounts = totalJobs !== null && completedJobs !== null && completedJobs > totalJobs;
   if (inconsistentCounts) diagnostics.push(issue('statistics-counts', 'Completed prints exceed total attempts; completed count is hidden until the provider statistics are consistent.'));
   const flow = flowEntry && valid(hass.states[flowEntry.entity_id]?.state) ? numeric(hass.states[flowEntry.entity_id].state) : null;
+  const roleState = (key: string) => {
+    const matches = Object.values(hass.entities ?? {}).filter(e => e.platform === DOMAIN && e.device_id === printer.id && e.translation_key === key && !e.disabled_by);
+    return matches.length === 1 ? hass.states[matches[0].entity_id] : undefined;
+  };
+  const nonnegative = (value: unknown) => { const n = numeric(value); return n !== null && n >= 0 ? n : null; };
+  const minutes = (value: unknown, unit: unknown) => { const n = nonnegative(value); return n === null ? null : unit === 'min' ? n : unit === 's' ? n / 60 : unit === 'h' ? n * 60 : null; };
+  const remaining = roleState('remaining'), finish = roleState('finish'), thumbnail = roleState('thumbnail');
+  const filename = typeof values.filename === 'string' && values.filename ? values.filename : null;
+  const fileList = Array.isArray(files?.attributes.files) ? files.attributes.files : [];
+  const jobFile = filename ? fileList.map(object).find(file => file.path === filename) : undefined;
+  const progress = liveNumber('progress');
+  const eta = live && valid(finish?.state) && Number.isFinite(Date.parse(finish!.state)) ? finish!.state : null;
   const model: PrinterModel = {
     device: printer.id, name: printer.name, version: version ?? null, entryId, online: live,
     status: live && typeof values.current_print_state === 'string' ? values.current_print_state : null,
@@ -101,6 +113,13 @@ export function inspectPrinter(hass: HomeAssistant, device?: string): Inspection
     }),
     axes: ['x', 'y', 'z'].map(a => liveNumber(`toolhead_position_${a}`)),
     bed: { current: liveNumber('bed_temperature'), target: liveNumber('bed_target') },
+    job: {
+      filename: live ? filename : null, progress: progress !== null && progress >= 0 && progress <= 100 ? progress : null,
+      layer: live ? count(values.current_layer) : null, totalLayers: live ? count(values.total_layer) : null,
+      elapsedMinutes: live ? minutes(values.print_duration, object(object(m.attrs).print_duration).unit_of_measurement) : null,
+      remainingMinutes: live && valid(remaining?.state) ? minutes(remaining?.state, remaining?.attributes.unit_of_measurement) : null,
+      eta, thumbnail: live ? imageUrl(jobFile?.thumb) ?? imageUrl(thumbnail?.attributes.entity_picture) : null
+    },
     speed: liveNumber('print_speed'), flow: live ? flow : null, hours,
     totalJobs, completedJobs: inconsistentCounts ? null : completedJobs
   };

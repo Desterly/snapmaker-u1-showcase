@@ -1,4 +1,6 @@
-export const VERSION = '0.1.0-alpha.1';
+import externalAssets from '../external-assets.json';
+export const VERSION = '0.1.0-alpha.2';
+export const REAPER_STUDIO_IMAGE = externalAssets.studio.url;
 export const DOMAIN = 'snapmaker_u1_card';
 export const FULL_CARD = 'snapmaker-u1-card-ironoxx';
 export const SECTION_CARD = 'snapmaker-u1-section-card';
@@ -9,16 +11,17 @@ export type Layout = 'full' | 'minimal' | 'maintenance';
 export type Visual = 'studio' | 'cutaway';
 export interface PopupConfig { enabled: boolean; controls: string[]; filament: string[] }
 export interface ShowcaseConfig {
-  type?: string; device?: string; name?: string; visualization: Visual; layout: Layout;
+  type?: string; device?: string; name?: string; printer_image?: string;
+  dashboard_style: 'showcase' | 'standard'; density: 'compact' | 'comfortable'; visualization: Visual; layout: Layout;
   axis_limits: Record<'x' | 'y' | 'z', [number, number]>;
   panels?: Panel[]; popup: PopupConfig; appearance: 'theme' | 'light' | 'dark';
   accent_color: string; show_odometer: boolean; jobs: 'completed' | 'total';
 }
 export const SECTIONS = ['stage', 'job', 'queue', 'files', 'history', 'toolheads', 'climate', 'motion', 'layer', 'spools', 'maintenance', 'mesh', 'console', 'system', 'display', 'messages', 'stats', 'charts', 'timelapse'];
 export const DEFAULTS: ShowcaseConfig = {
-  visualization: 'studio', layout: 'full', axis_limits: { x: [0, 271], y: [0, 335], z: [-6, 275] },
+  visualization: 'studio', layout: 'full', dashboard_style: 'showcase', density: 'compact', printer_image: REAPER_STUDIO_IMAGE, axis_limits: { x: [0, 271], y: [0, 335], z: [-6, 275] },
   popup: { enabled: true, controls: ['motion', 'climate'], filament: ['toolheads'] },
-  appearance: 'theme', accent_color: '#ee8368', show_odometer: true, jobs: 'completed'
+  appearance: 'dark', accent_color: '#ff5b43', show_odometer: true, jobs: 'completed'
 };
 export function normalizeConfig(value: unknown): ShowcaseConfig {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Showcase configuration must be an object.');
@@ -26,6 +29,9 @@ export function normalizeConfig(value: unknown): ShowcaseConfig {
   const cfg: ShowcaseConfig = { ...DEFAULTS, ...input,
     axis_limits: structuredClone(input.axis_limits ?? DEFAULTS.axis_limits),
     popup: { ...DEFAULTS.popup, ...input.popup } };
+  if (!['showcase', 'standard'].includes(cfg.dashboard_style)) throw new Error('Choose Showcase or standard dashboard presentation.');
+  if (!['compact', 'comfortable'].includes(cfg.density)) throw new Error('Choose compact or comfortable density.');
+  if (cfg.printer_image !== undefined && (typeof cfg.printer_image !== 'string' || cfg.printer_image && !imageUrl(cfg.printer_image))) throw new Error('Printer image must be a Home Assistant /path or HTTP(S) image URL. Leave empty to use the vector.');
   if (!['studio', 'cutaway'].includes(cfg.visualization)) throw new Error('Choose Studio or Cutaway.');
   if (!['full', 'minimal', 'maintenance'].includes(cfg.layout)) throw new Error('Choose Full, Minimal or Maintenance.');
   if (!['theme', 'light', 'dark'].includes(cfg.appearance)) throw new Error('Appearance must be theme, light or dark.');
@@ -46,4 +52,11 @@ export function normalizeConfig(value: unknown): ShowcaseConfig {
   if (cfg.panels !== undefined && (!Array.isArray(cfg.panels) || cfg.panels.some(p => !PANELS.includes(p)))) throw new Error('Unknown dashboard panel.');
   if (cfg.panels) cfg.panels = cfg.panels.length ? [...new Set(cfg.panels)] : undefined;
   return cfg;
+}
+
+/** Display-only images; never a printer API or executable resource. */
+export function imageUrl(value: unknown): string | null {
+  if (typeof value !== 'string' || !value || /[\s\\<>"']/.test(value)) return null;
+  if (/^\/(?!\/)/.test(value)) return value;
+  try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? value : null; } catch { return null; }
 }

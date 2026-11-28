@@ -1,0 +1,13 @@
+# Paste at the dashboard root (not inside views or a view editor).
+title: Snapmaker U1 Showcase
+strategy:
+  type: custom:snapmaker-u1-showcase
+  dashboard_style: showcase
+  visualization: studio
+  layout: full
+  appearance: dark
+  density: compact
+  # One printer is selected automatically. With several, set device: HA_DEVICE_ID.
+  # Reaper's pinned external Studio photo is the default. To use its existing HA copy:
+  # printer_image: /local/media/snapmaker-u1/showcase/studio.png
+  # Use printer_image: "" for the bundled vector fallback.

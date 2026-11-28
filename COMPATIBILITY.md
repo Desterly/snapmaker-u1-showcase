@@ -1,6 +1,6 @@
 # Compatibility and evidence
 
-Adapter contract version: 1.0.0 (`compatibility.json`). Product version is independent.
+Adapter contract version: 1.1.0 (`compatibility.json`). Product version is independent.
 
 The implementation targets official Ironoxx **2.4.1** and HA **2026.11+**. These are not broad claims that untested versions work. Exact local browser/provider test results are recorded in IMPLEMENTATION_STATUS.md. No real HA or physical printer is involved in local tests.
 
@@ -42,3 +42,9 @@ Use a separate test HA installation and dashboard; deployment and physical comma
 6. Check native sections layout at mobile/tablet/desktop widths, light/dark themes, accessible focus and a companion-app webview. Only standalone Chromium layout was exercised locally.
 7. Export editable configuration, import into a new user-owned dashboard, edit individual cards and confirm the managed dashboard is unchanged. Validate upgrade, cache reload, rollback and complete removal on the test instance.
 8. With separate authorization, verify representative official control confirmations and safety behavior on hardware. Local tests intentionally issue no physical commands. No hardware-control claim is made by this alpha.
+
+## Alpha.2 visual validation
+
+On 28 November the user reported alpha.1 loaded and functioned in HA after moving its strategy to dashboard-root configuration. The supplied screenshot established the large native-section gap and appearance mismatch. HA/integration/firmware versions and hardware-control behavior were not independently observed. Alpha.2 is tested locally against the same actual 2.4.1 frontend with synthetic HA state/helpers, not a newly certified live deployment.
+
+The documented HA [panel view](https://www.home-assistant.io/dashboards/panel/) hosts the full-width workspace; it requires exactly one card. Native sections remain available and are used by editable exports. Job data adds provider-specific machine fields `filename`, `progress` (percent), `current_layer`, `total_layer`, and `print_duration` with its explicit attribute unit; optional registry roles `remaining`, `finish`, `thumbnail`, and matching files' `thumb` supply the other read-only fields. Unknown units/data never produce estimated values. Review the layout on the user's installed HA version after the resource update. Existing camera transport limitations still apply.
