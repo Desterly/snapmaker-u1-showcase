@@ -1,3 +1,20 @@
+# Current release — 0.1.0-alpha.3
+
+28 November 2026: added the requested Ironoxx-native WebRTC selection. The implementation was restored after the interrupted temporary checkout was cleared; its development commit was preserved in the canonical repository before final checks.
+
+- `camera.mode` accepts `mjpeg` (backward-compatible default), `webrtc` (native preference with official fallback), or `still`. Available in the visual editor and strategy options; no IP, stream URL, go2rtc or additional integration is required.
+- Dedicated single-stage camera cards load the actual installed Ironoxx resource in a separate browser realm. The same HA object/connection is forwarded through an instance-scoped same-origin bridge. Removing the frame closes its browser-owned peers; no private cleanup method, private DOM selector, copied provider code or new printer polling is used.
+- The frame uses external module scripts, explicit theme tokens and an original minimal icon renderer. Official camera actions, emergency warning and cancel confirmation remain provider-owned. Full/mixed-section cards retain the unisolated MJPEG limitation; HA-stream/RTSP remains disabled.
+- Browser tests cover real receiver creation, real local canvas-video/SDP loopback playback, live state updates, preview/navigation/device/mode cleanup, late signaling, strict script policy, missing-resource retry and dismissing the official cancel confirmation without a command.
+
+Validation: 30 unit tests passed; the full 36-case Chromium suite passed; all nine camera cases passed in Firefox. Chromium exposes the closed peer state after unloading. Firefox invalidates cross-realm DOM wrappers, so its tests verify browsing-context destruction and, for real loopback playback, remote transport disconnection. These are browser tests with synthetic HA/signaling/media, not physical-printer or live-HA certification. No physical printer was contacted.
+
+`npm run check` passed types, unit tests, the 32-input distribution allowlist, byte-identical repeated bundle/ZIP builds and exact 24-file archive/checksum verification. Bundle: 106,439 bytes; SHA-256 `dc346b01d2fa5d158d312b95a16aeb55a5842a360c1e3650b9a0a5e09c601e6c`. CI and compatibility workflow definitions now include the Firefox camera suite. They were not run on GitHub; no remote/publication exists. Final documentation is packaged after this checkpoint without changing the verified JS.
+
+Remaining live review: install the alpha.3 JS resource, update its cache query, fully reload, and select `camera: {mode: webrtc}` in strategy settings. Confirm the integration advertises native WebRTC, the actual firmware/network stream plays and navigation releases it. Native WebRTC cannot connect through every network path; Ironoxx decides fallback. Existing source repositories and user HA/dashboard remain unchanged by this work.
+
+---
+
 ## Configuration-editor clarification — 28 November 2026
 
 The user's Edit dashboard screenshot exposed an ambiguity in the instructions: the managed strategy editor expects a top-level `type`, while a full-dashboard raw editor expects the outer `strategy` wrapper. The official HA dialog initializes from `config.strategy` and wraps the result when saving. Its actual `getStrategyTag` resolver reproduced the reported undefined `startsWith` error when given the whole dashboard instead of the strategy; the strategy-only example resolved the registered dashboard tag correctly. INSTALLATION.md and separate YAML examples now distinguish the editors. No application JS or printer behavior changed; the existing alpha.2 binary and previously generated release archive remain intact.

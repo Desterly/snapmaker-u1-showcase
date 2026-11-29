@@ -35,7 +35,20 @@ async function preparePeers(page: Page, defer=false) {
   },defer);
 }
 const waitForPeer = async(page: Page) => expect.poll(()=>cameraFrame(page).evaluate((el:any)=>el.contentWindow.testPeers?.length ?? 0)).toBe(1);
-const holdReceiver = async(page: Page) => cameraFrame(page).evaluate((el:any)=>(window as any).receiver=el.contentWindow.testPeers[0]);
+const holdReceiver = async(page: Page) => cameraFrame(page).evaluate((el:any)=>{
+  (window as any).receiver=el.contentWindow.testPeers[0];(window as any).cameraWindow=el.contentWindow;
+});
+async function expectDisposed(page: Page) {
+  const state=await page.evaluate(()=>{
+    let peer:string;
+    try {peer=(window as any).receiver.connectionState;} catch {peer='unavailable';}
+    return {peer,frameClosed:(window as any).cameraWindow.closed};
+  });
+  expect(state.frameClosed).toBe(true);
+  // Firefox invalidates cross-realm DOM wrappers once the frame is destroyed.
+  expect(['closed','unavailable']).toContain(state.peer);
+}
+
 
 test('native camera loads actual provider in a separate realm with fallback and live updates',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
@@ -53,7 +66,7 @@ test('actual native signaling creates a real receiver; removing the workspace cl
   await expect.poll(()=>page.evaluate(()=>(window as any).demo.signaling.some((s:any)=>s.type==='answer'))).toBe(true);
   expect(await page.evaluate(()=>(window as any).demo.signaling[0])).toMatchObject({method:'POST',path:'snapmaker_u1_card/webrtc/entry-1',type:'request'});
   await holdReceiver(page);await page.locator('snapmaker-u1-showcase-layout').evaluate(el=>el.remove());
-  expect(await page.evaluate(()=>(window as any).receiver.connectionState)).toBe('closed');
+  await expectDisposed(page);
   await page.evaluate(()=>(window as any).demo.testSender.close());
   expect(await page.evaluate(()=>(window as any).demo.serviceCalls)).toEqual([]);
 });
@@ -62,7 +75,7 @@ test('preview and transport change unload the frame and close active peers',asyn
   const wrapper=page.locator('snapmaker-u1-showcase-layout .camera snapmaker-u1-showcase-official');
   await wrapper.evaluate((el:any)=>el.preview=true);
   await expect(cameraFrame(page)).toHaveCount(0);
-  expect(await page.evaluate(()=>(window as any).receiver.connectionState)).toBe('closed');
+  await expectDisposed(page);
   await wrapper.evaluate((el:any)=>el.preview=false);await expect(cameraFrame(page)).toBeVisible();
   await page.locator('snapmaker-u1-showcase-layout').evaluate((el:any)=>el.setConfig({device:'device-1',camera:{mode:'mjpeg'}}));
   await expect(cameraFrame(page)).toHaveCount(0);
@@ -78,7 +91,7 @@ test('closing during pending signaling cannot leave a late receiver alive',async
   expect(await page.evaluate(()=>((window as any).oldCameraPeers as RTCPeerConnection[]).every(pc=>pc.connectionState==='closed'))).toBe(true);
   await page.evaluate(()=>(window as any).demo.testSender.close());
 });
-test('actual provider plays a local loopback video and unloading closes the receiver',async({page})=>{
+test('actual provider plays a local loopback video and unloading closes the receiver',async({page,browserName})=>{
   await instrumentPeers(page);
   await page.goto('/?provider=first&workspace=1');await page.waitForFunction(()=>(window as any).demo?.ready);
   await page.evaluate(async()=>{
@@ -106,7 +119,8 @@ test('actual provider plays a local loopback video and unloading closes the rece
   await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.readyState),{timeout:15000}).toBeGreaterThanOrEqual(2);
   expect(await video.evaluate((el:HTMLVideoElement)=>el.videoWidth)).toBe(320);
   await holdReceiver(page);await page.locator('snapmaker-u1-showcase-layout').evaluate(el=>el.remove());
-  expect(await page.evaluate(()=>(window as any).receiver.connectionState)).toBe('closed');
+  await expectDisposed(page);
+  if(browserName==='firefox')await expect.poll(()=>page.evaluate(()=>(window as any).demo.testSender.connectionState),{timeout:15000}).toMatch(/disconnected|failed|closed/);
   await page.evaluate(()=>{const d=(window as any).demo;clearInterval(d.drawTimer);d.testStream.getTracks().forEach((track:MediaStreamTrack)=>track.stop());d.testSender.close();});
   expect(await page.evaluate(()=>(window as any).demo.serviceCalls)).toEqual([]);
 });
@@ -125,7 +139,7 @@ test('changing printers closes the old peer and scopes new native signaling',asy
     h.states['sensor.renamed_2_files'].attributes.webrtc=true;d.hass=h;
     (document.querySelector('snapmaker-u1-showcase-layout') as any).setConfig({device:'device-2',camera:{mode:'webrtc'},printer_image:'/studio-reference.png'});d.refresh();
   });
-  expect(await page.evaluate(()=>(window as any).receiver.connectionState)).toBe('closed');
+  await expectDisposed(page);
   await expect(cameraCard(page)).toBeVisible();expect(await cameraCard(page).evaluate((el:any)=>el._cfg.device)).toBe('device-2');
   await expect.poll(()=>page.evaluate(()=>(window as any).demo.signaling.some((m:any)=>m.path==='snapmaker_u1_card/webrtc/entry-2'))).toBe(true);
   await page.evaluate(()=>(window as any).demo.testSender.close());

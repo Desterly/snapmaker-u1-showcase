@@ -12,7 +12,7 @@ Showcase is a frontend-only product. The official Ironoxx integration owns all p
 
 See COMPATIBILITY.md for documented HA interfaces versus provider contracts.
 
-The camera composition policy uses upstream public options to disable WebRTC and HA streaming in this alpha, because 2.4.1's disconnect path does not stop those transports. The provider still owns MJPEG/still behavior. This deliberate limitation is preferable to private cleanup calls or vendored fixes; see COMPATIBILITY.md. No companion backend is needed for the core product.
+Unisolated camera composition uses upstream public options to disable WebRTC and HA streaming, because 2.4.1's disconnect path does not stop those transports. The provider still owns MJPEG/still behavior. This deliberate limitation is preferable to private cleanup calls or vendored fixes; see COMPATIBILITY.md. No companion backend is needed for the core product.
 
 The build's esbuild input allowlist permits only Showcase source, its compatibility/external-image metadata JSON and four Lit runtime package paths. Release ZIP entries are an exact allowlist, each checksummed; actual official test fixtures are checksum-verified but ignored by Git and absent from this build graph. Signature/network checks provide additional regression guards. These mechanical checks support the source/provenance audit; they are not a formal proof against intentionally disguised code copying.
 
@@ -23,3 +23,11 @@ The build's esbuild input allowlist permits only Showcase source, its compatibil
 `dashboard_style: standard` uses native sections; snapshot export always uses this representation for individual HA card editing. Managed shell and exported layout are intentionally different presentations. New defaults are compact, dark and orange; light/theme/comfortable remain supported.
 
 Studio can display an external Reaper image with an attributed vector tint/label overlay. Raster bytes are absent from the build/release. `external-assets.json` is a small allowlisted metadata input; `prepare-preview.mjs` verifies a test-only cache. A failed image switches to the bundled vector and never affects telemetry. No additional printer polling was introduced.
+
+## Alpha.3 native camera isolation
+
+A configured `camera.mode: webrtc` routes a dedicated stage to `src/camera/native-camera.ts`. `src/camera/frame.ts` hosts the installed official provider in a separate browser document with a public HA object bridge, theme tokens, original minimal icon renderer and external module bootstrap. The browser owns peer cleanup when the document is removed. This avoids private cleanup calls and upstream patches; signaling, playback, controls and fallback remain Ironoxx's implementation. Full/mixed-section cards stay unisolated with WebRTC disabled. The default remains MJPEG.
+
+The frame runs trusted installed same-origin scripts. Its sandbox flags restrict presentation capabilities; they are not a security barrier against malicious same-origin code. The objective is browser resource ownership. Status/size messages are instance-scoped, while real HA state/functions are passed directly rather than serialized. The existing HA connection is reused.
+
+The outer component is created through HA card helpers as before. Inside the isolated document, standard custom-element construction plus the public `setConfig`/`hass` lifecycle creates the registered stage. Parent-document helpers would construct a parent-realm card and defeat browser-owned peer isolation, so they are not reused inside the frame. No provider classes are subclassed.

@@ -6,3 +6,6 @@ visualization: studio
 layout: full
 appearance: dark
 density: compact
+# Alpha.3 native Ironoxx WebRTC camera (otherwise defaults to MJPEG):
+# camera:
+#   mode: webrtc

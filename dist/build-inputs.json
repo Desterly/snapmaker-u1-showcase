@@ -14,6 +14,8 @@
   "node_modules/lit/directives/keyed.js",
   "node_modules/lit/directives/unsafe-svg.js",
   "node_modules/lit/index.js",
+  "src/camera/frame.ts",
+  "src/camera/native-camera.ts",
   "src/cards/layout-card.ts",
   "src/cards/showcase-card.ts",
   "src/components/diagnostics.ts",

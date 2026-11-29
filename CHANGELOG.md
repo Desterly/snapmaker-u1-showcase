@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-alpha.3 — 28 November 2026
+
+- Add `camera.mode` and native editor selection: default MJPEG, still images, or Ironoxx native WebRTC with provider fallback.
+- Host dedicated native camera cards in a browser document so navigation, preview and device/mode changes release peers without private provider cleanup methods.
+- Keep the installed official frontend, existing HA signaling, actions, safety warnings and cancel confirmation. No separate stream URL, copied provider code, second printer connection or new command sequences.
+- Keep HA-stream/RTSP and unisolated full/mixed-card transport limits explicit.
+- Package separate strategy-settings and full-dashboard YAML examples with clear editor scopes.
+
+
 ## 0.1.0-alpha.2 — 28 November 2026
 
 - Replace the sparse overview with a full-width, dark/orange workspace: header, aligned tools/camera/job cards and filament/motion controls beneath.

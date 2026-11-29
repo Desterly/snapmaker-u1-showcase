@@ -13,3 +13,6 @@ strategy:
   # Reaper's pinned external Studio photo is the default. To use its existing HA copy:
   # printer_image: /local/media/snapmaker-u1/showcase/studio.png
   # Use printer_image: "" for the bundled vector fallback.
+  # Alpha.3 native camera:
+  # camera:
+  #   mode: webrtc

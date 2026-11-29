@@ -2,7 +2,7 @@
 
 An independent Home Assistant frontend with a compact, dark workspace for your Snapmaker U1. A full-width layout keeps Tools & material, Printer camera and Print job in three aligned desktop columns, with filament and motion controls underneath. Studio uses Reaper2507’s original external printer image with live overlays; Cutaway and the offline image fallback use vectors. Both show tools, material, physical mount, positions and usage. Tap the printer to open the current official Ironoxx controls. A native dashboard strategy creates Full, Minimal or Maintenance dashboards with a visual editor.
 
-**Development release: v0.1.0-alpha.2.** Locally tested in Chromium against the actual Ironoxx 2.4.1 frontend, using synthetic HA state and helpers. The user confirmed alpha.1 loads and functions in Home Assistant; this redesigned alpha.2 still needs live layout validation. Controlled HA/HACS and camera-stream checks remain pending. Composed cards use MJPEG/still; WebRTC/HA streaming is disabled pending upstream cleanup fixes. This repository has no remote and this alpha has not been published to HACS.
+**Development release: v0.1.0-alpha.3.** Locally tested in Chromium against the actual Ironoxx 2.4.1 frontend, using synthetic HA state and helpers. The user confirmed alpha.1 loads and functions in Home Assistant; this alpha.3 still needs live layout validation. Controlled HA/HACS and camera-stream checks remain pending. MJPEG remains the default; alpha.3 adds opt-in native Ironoxx WebRTC in an isolated camera frame with browser-owned cleanup. HA-stream/RTSP playback remains disabled. This repository has no remote and this alpha has not been published to HACS.
 
 ![Compact Showcase workspace using the bundled vector fallback and synthetic telemetry](docs/preview.png)
 
@@ -25,7 +25,7 @@ npm ci
 npm run check
 node scripts/prepare-provider.mjs --local /path/to/ha-snapmaker-u1-card
 node scripts/prepare-preview.mjs
-npx playwright install chromium
+npx playwright install chromium firefox
 npm run test:browser
 npm run release:local
 ```
@@ -41,3 +41,5 @@ Showcase renders its own UI and composes registered official cards. It never bun
 MIT; original Cutaway geometry retains Reaper2507's MIT notice. Studio references Reaper’s original image as an external resource and includes an original vector fallback. Unresolved Reaper PNG provenance means those images are excluded. Distributed Lit license texts accompany the release. [Attribution and provenance](THIRD_PARTY_NOTICES.md).
 
 [Strategy-settings YAML for Edit dashboard](examples/strategy-options.yaml) · [Full-dashboard YAML](examples/dashboard.yaml). Use `dashboard_style: standard` for native sections instead of the full-width workspace. Editable snapshot export always produces separate native cards.
+
+For Ironoxx native WebRTC, choose **Camera transport → Ironoxx native WebRTC** in the visual editor, or set `camera: {mode: webrtc}` in strategy options. Install the alpha.3 JS and reload first. The existing printer supplies the camera and signaling; no IP or stream URL is required.

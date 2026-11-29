@@ -27,9 +27,13 @@ jobs:
       - name: Fetch actual latest stable official frontend into test-only cache
         run: node scripts/prepare-provider.mjs --latest
       - run: node scripts/prepare-preview.mjs
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox
       - name: Exercise candidate frontend with existing source-shaped contracts
         run: npm run test:browser
+        env:
+          SHOWCASE_CANDIDATE: '1'
+      - name: Exercise candidate native camera in Firefox
+        run: npm run test:browser -- tests/browser/webrtc.spec.ts --browser=firefox --output=artifacts/firefox-tests
         env:
           SHOWCASE_CANDIDATE: '1'
       - name: Require explicit review for observed version or contract changes
