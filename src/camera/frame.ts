@@ -91,5 +91,7 @@ export function cameraFrameBoot(options: CameraFrameOptions): void {
 export function cameraFrameDocument(options: CameraFrameOptions, runtime: string): string {
   const serialized = JSON.stringify(options).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const source = runtime.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!));
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;color:var(--primary-text-color);font-family:var(--primary-font-family,system-ui);overflow:hidden}ha-card{background:var(--ha-card-background,var(--card-background-color));border-radius:var(--ha-card-border-radius,10px)}</style></head><body><script type="application/json" id="showcase-camera-options">${serialized}<\/script><script type="module" src="${source}"><\/script></body></html>`;
+  // A transparent frame can get a white browser canvas when HA uses a dark
+  // color scheme. Paint the inherited card surface behind the official controls.
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:var(--ha-card-background,var(--card-background-color,#1c1c1c));color:var(--primary-text-color);font-family:var(--primary-font-family,system-ui);overflow:hidden}ha-card{background:var(--ha-card-background,var(--card-background-color));border-radius:var(--ha-card-border-radius,10px)}</style></head><body><script type="application/json" id="showcase-camera-options">${serialized}<\/script><script type="module" src="${source}"><\/script></body></html>`;
 }

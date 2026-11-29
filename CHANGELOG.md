@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix the white background beneath native WebRTC camera controls on dark Home Assistant pages by painting the frame with the selected card surface. Preserve light and inherited theme colors.
+- Verify the fix with the actual Ironoxx provider in Chromium for dark, light and inherited appearances inside a dark page; live Home Assistant validation remains pending.
+
 ## 0.1.0-alpha.5 — 28 November 2026
 
 - Add HACS custom-repository installation and migration instructions, with an add-to-HACS link.

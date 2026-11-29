@@ -49,6 +49,29 @@ async function expectDisposed(page: Page) {
   expect(['closed','unavailable']).toContain(state.peer);
 }
 
+for (const appearance of ['dark', 'light', 'theme'] as const) {
+  test(`native camera paints the ${appearance} surface inside a dark HA page`, async ({page}) => {
+    await page.goto('/?provider=first&workspace=1');
+    await page.waitForFunction(() => (window as any).demo?.ready);
+    await page.evaluate(appearance => {
+      // HA declares a dark color scheme; a transparent, light-scheme srcdoc
+      // otherwise gets an opaque white browser canvas behind the controls.
+      document.documentElement.style.colorScheme = 'dark';
+      document.body.style.setProperty('--ha-card-background', '#283342');
+      (document.querySelector('snapmaker-u1-showcase-layout') as any).setConfig({
+        device: 'device-1', appearance, camera: {mode: 'webrtc'}, printer_image: ''
+      });
+    }, appearance);
+    await expect(cameraCard(page).getByRole('button', {name: 'Pause', exact: true})).toBeVisible();
+    const frame = page.frameLocator('snapmaker-u1-showcase-layout .camera iframe');
+    await page.locator('snapmaker-u1-showcase-layout .camera').screenshot({path: `artifacts/screenshots/native-camera-${appearance}-ha-dark.png`});
+    const background = appearance === 'dark' ? 'rgb(28, 28, 28)' : appearance === 'light' ? 'rgb(255, 255, 255)' : 'rgb(40, 51, 66)';
+    await expect(frame.locator('html')).toHaveCSS('background-color', background);
+    await expect(frame.locator('body')).toHaveCSS('background-color', background);
+    expect(await page.evaluate(() => (window as any).demo.serviceCalls)).toEqual([]);
+  });
+}
+
 
 test('native camera loads actual provider in a separate realm with fallback and live updates',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
