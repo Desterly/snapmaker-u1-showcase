@@ -32,8 +32,8 @@ jobs:
         run: npm run test:browser
         env:
           SHOWCASE_CANDIDATE: '1'
-      - name: Exercise candidate native camera in Firefox
-        run: npm run test:browser -- tests/browser/webrtc.spec.ts --browser=firefox --output=artifacts/firefox-tests
+      - name: Exercise candidate workspace and native camera in Firefox
+        run: npm run test:browser -- tests/browser/webrtc.spec.ts tests/browser/workspace.spec.ts --browser=firefox --output=artifacts/firefox-tests
         env:
           SHOWCASE_CANDIDATE: '1'
       - name: Require explicit review for observed version or contract changes

@@ -7,8 +7,9 @@ import zipfile
 version = json.loads(pathlib.Path('package.json').read_text())['version']
 archive = pathlib.Path(f'artifacts/release/snapmaker-u1-showcase-v{version}.zip')
 expected = {
-    'README.md', 'INSTALLATION.md', 'ARCHITECTURE.md', 'COMPATIBILITY.md',
-    'IMPLEMENTATION_STATUS.md', 'FEATURE_PARITY.md', 'CHANGELOG.md', 'LICENSE',
+    'README.md', 'INSTALLATION.md', 'CONTRIBUTING.md',
+    'docs/development/ARCHITECTURE.md', 'docs/development/COMPATIBILITY.md',
+    'docs/development/IMPLEMENTATION_STATUS.md', 'docs/development/FEATURE_PARITY.md', 'docs/PUBLISHING.md', 'CHANGELOG.md', 'LICENSE',
     'THIRD_PARTY_NOTICES.md', 'compatibility.json', 'external-assets.json', 'hacs.json', 'build-inputs.json',
     'snapmaker-u1-showcase.js', 'SHA256SUMS', 'docs/preview.png', 'examples/dashboard.yaml', 'examples/strategy-options.yaml',
     'LICENSES/Reaper2507-MIT.txt', 'LICENSES/Ironoxx-MIT.txt',

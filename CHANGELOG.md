@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — GitHub preparation
+
+- Organize development documentation under `docs/development/` and add contributor/first-push instructions.
+- Add repository metadata, source ZIP/Git-bundle handoff packaging, and default-branch HACS custom-repository support.
+- Keep the alpha.4 frontend behavior and existing version tags unchanged. Refresh review packages for the reorganized documentation; original local artifacts are backed up separately.
+
 ## 0.1.0-alpha.4 — 28 November 2026
 
 - Move the managed workspace emergency stop from the camera to a Safety panel beside Filament management, with Motion & tools below it. Panels adapt to tablet/mobile widths.

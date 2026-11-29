@@ -5,3 +5,13 @@ playwright-report/
 artifacts/
 coverage/
 *.tsbuildinfo
+
+# Local editor, OS and environment files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.log

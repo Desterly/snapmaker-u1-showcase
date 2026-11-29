@@ -1,3 +1,13 @@
+# GitHub preparation — 28 November 2026
+
+The maintainer approved the current layout for the first GitHub push. Application source and the alpha.4 JS checksum remain unchanged. Development documents now live in this directory; root files focus on installation, licensing, contribution and the changelog. The sections below preserve historical development evidence and may describe earlier limitations or pre-publication state.
+
+Current handoff: first-push instructions and future HACS requirements are in `docs/PUBLISHING.md`. The origin repository is `https://github.com/Desterly/snapmaker-u1-showcase`. No source push, release or marketplace submission is performed by local preparation. Existing tags remain attached to their original commits.
+
+Verification for this documentation/packaging checkpoint: types, 31 unit tests, build-input audit, byte-identical repeated frontend/review-ZIP builds, exact 26-file release/checksum validation, relative Markdown links and source-ZIP/Git-bundle round trips. Previous alpha.4 browser evidence (37 Chromium and 16 Firefox cases) still applies to the identical JS; browser suites were not repeated for documentation-only changes. GitHub workflow execution and HACS installation remain separate checks after pushing.
+
+---
+
 # Current release — 0.1.0-alpha.4
 
 28 November 2026: moved the managed workspace emergency stop out of the camera into **Safety**, to the right of Filament management on desktop. Motion & tools sits underneath Safety. Tablet/mobile layouts adapt without horizontal overflow. The Safety panel remains available in minimal/custom-panel layouts.
@@ -8,7 +18,7 @@ Validation: 31 unit tests passed; all 37 Chromium cases passed; all 16 Firefox w
 
 `npm run check` passed types, unit tests, the 32-input build allowlist, repeated byte-identical bundle/ZIP builds and exact 24-file release verification. Bundle: 107,619 bytes; SHA-256 `8cbfca97c85b5a14b8de1b17548e3316bbb63ff3d0350d25748356068550da10`. Updated the packaged vector preview and installation/architecture/compatibility/feature documentation. Alpha.3 remains available for rollback.
 
-Remaining user review: replace the JS resource with alpha.4, change its cache query and fully reload. Existing strategy YAML, including `camera: {mode: webrtc}`, is retained. No production HA deployment, saved-dashboard change or publication was performed. The canonical source is `/home/desterly/Development/snapmaker-u1-showcase`; temporary checkouts are validation environments.
+Remaining user review: replace the JS resource with alpha.4, change its cache query and fully reload. Existing strategy YAML, including `camera: {mode: webrtc}`, is retained. No production HA deployment, saved-dashboard change or publication was performed. The canonical source is the project checkout; temporary checkouts are validation environments.
 
 ---
 

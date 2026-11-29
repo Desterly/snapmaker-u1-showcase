@@ -17,7 +17,8 @@
     "test:distribution": "node scripts/verify-distribution.mjs",
     "release:local": "node scripts/package.mjs",
     "check": "npm run typecheck && npm test && npm run build && npm run test:distribution && npm run test:reproducible && npm run test:release",
-    "test:release": "python3 scripts/verify-release.py"
+    "test:release": "python3 scripts/verify-release.py",
+    "package:github": "node scripts/package-github.mjs"
   },
   "dependencies": {
     "lit": "3.3.3"
@@ -29,5 +30,13 @@
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
-  "packageManager": "npm@11.19.0"
+  "packageManager": "npm@11.19.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Desterly/snapmaker-u1-showcase.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Desterly/snapmaker-u1-showcase/issues"
+  },
+  "homepage": "https://github.com/Desterly/snapmaker-u1-showcase#readme"
 }
