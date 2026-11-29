@@ -25,7 +25,7 @@ export class LayoutCard extends ProviderElement {
   private closeJob = () => {this.jobOpen=false;this.requestUpdate();void this.updateComplete.then(()=>this.renderRoot.querySelector<HTMLButtonElement>('.job-open')?.focus());};
   private official(panel: Panel) {
     const cfg=this.config;
-    return html`<snapmaker-u1-showcase-official .configuration=${{device:this.inspection?.printer?.id,sections:[panel==='camera'?'stage':panel],appearance:cfg.appearance,accent_color:cfg.accent_color,compact:true,camera_height:panel==='camera'?234:undefined}} .hass=${this.providerHass} .preview=${this.preview}></snapmaker-u1-showcase-official>`;
+    return html`<snapmaker-u1-showcase-official .configuration=${{device:this.inspection?.printer?.id,camera:cfg.camera,sections:[panel==='camera'?'stage':panel],appearance:cfg.appearance,accent_color:cfg.accent_color,compact:true,camera_height:panel==='camera'?234:undefined}} .hass=${this.providerHass} .preview=${this.preview}></snapmaker-u1-showcase-official>`;
   }
   private job(model: PrinterModel) {
     const job=model.job;
@@ -50,7 +50,7 @@ export class LayoutCard extends ProviderElement {
       ${!model ? html`<snapmaker-u1-showcase-diagnostics .configuration=${{device:cfg.device}} .hass=${this.providerHass}></snapmaker-u1-showcase-diagnostics>` : html`
         <div class=${`overview ${panels.includes('camera')?'has-camera':''}`} style=${`--overview-columns:${1+Number(panels.includes('camera'))+Number(panels.includes('job'))}`}>
           <div class="hero">${cfg.visualization==='cutaway' ? html`<snapmaker-u1-showcase-cutaway .configuration=${heroConfig} .hass=${this.providerHass} .preview=${this.preview}></snapmaker-u1-showcase-cutaway>` : html`<snapmaker-u1-showcase-studio .configuration=${heroConfig} .hass=${this.providerHass} .preview=${this.preview}></snapmaker-u1-showcase-studio>`}</div>
-          ${panels.includes('camera')?html`<section class="camera card"><div class="card-heading"><h2>Printer camera</h2><span class="live-label">LIVE</span></div>${this.official('camera')}</section>`:nothing}
+          ${panels.includes('camera')?html`<section class="camera card"><div class="card-heading"><h2>Printer camera</h2><span class="live-label">${cfg.camera.mode==='webrtc'?'WEBRTC PREFERRED':cfg.camera.mode==='still'?'STILL':'LIVE'}</span></div>${this.official('camera')}</section>`:nothing}
           ${panels.includes('job')?this.job(model):nothing}
         </div>
         ${lower.length?html`<div class="section-heading"><span class="rule"></span><h2>${cfg.layout==='maintenance'?'Maintenance & diagnostics':'Printer workspace'}</h2><span class="rule"></span></div><div class="lower-grid">${lower.map(panel=>html`<section class=${`lower ${panel}`}><h2>${labels[panel] ?? panel}</h2><div class="control-surface">${this.official(panel as Panel)}</div></section>`)}</div>`:nothing}

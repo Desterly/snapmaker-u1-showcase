@@ -7,7 +7,7 @@ await rm(target,{recursive:true,force:true});await mkdir(`${target}/LICENSES`,{r
 const documents=['README.md','INSTALLATION.md','ARCHITECTURE.md','COMPATIBILITY.md','IMPLEMENTATION_STATUS.md','FEATURE_PARITY.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','compatibility.json','external-assets.json','hacs.json'];
 for(const file of documents)await cp(file,`${target}/${file}`);
 await mkdir(`${target}/examples`,{recursive:true});
-await cp('examples/dashboard.yaml',`${target}/examples/dashboard.yaml`);
+for (const name of ['dashboard.yaml','strategy-options.yaml']) await cp(`examples/${name}`,`${target}/examples/${name}`);
 await cp('docs',`${target}/docs`,{recursive:true});
 await cp('dist/snapmaker-u1-showcase.js',`${target}/snapmaker-u1-showcase.js`);
 await cp('dist/build-inputs.json',`${target}/build-inputs.json`);

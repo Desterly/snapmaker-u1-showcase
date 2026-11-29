@@ -3,13 +3,13 @@ import { FULL_CARD, SECTION_CARD, normalizeConfig, type ShowcaseConfig } from '.
 import type { CardElement, HomeAssistant } from './types';
 import { discoverPrinters } from './data/ironoxx';
 
-export interface OfficialConfig { device?: string; sections?: string[]; full?: boolean; appearance?: ShowcaseConfig['appearance']; accent_color?: string; compact?: boolean; camera_height?: number }
+export interface OfficialConfig { device?: string; sections?: string[]; full?: boolean; appearance?: ShowcaseConfig['appearance']; accent_color?: string; compact?: boolean; camera_height?: number; camera?: ShowcaseConfig['camera'] }
 export function officialCardConfig(device: string, sections?: string[], full = false, options: OfficialConfig = {}): Record<string, unknown> {
   if (!device) throw new Error('Choose a printer before opening official controls.');
   const show = sections ? normalizeConfig({ popup: { controls: sections } }).popup.controls : undefined;
   // 2.4.1 disconnect clears MJPEG/timers but does not stop WebRTC/HA streams.
   // Restrict transports through public options until upstream cleanup is verified.
-  return { type: `custom:${full ? FULL_CARD : SECTION_CARD}`, device, camera_webrtc: 'off', camera_ha_stream: 'off', state_accent: false, ...(options.accent_color ? {accent_color: options.accent_color} : {}), ...(options.compact ? {compact: true} : {}), ...(options.camera_height ? {camera_height: options.camera_height, camera_fit: 'cover'} : {}), ...(full ? {} : { show: show ?? ['job'] }) };
+  return { type: `custom:${full ? FULL_CARD : SECTION_CARD}`, device, camera_webrtc: 'off', camera_ha_stream: 'off', camera_mode: options.camera?.mode === 'still' ? 'still' : 'auto', state_accent: false, ...(options.accent_color ? {accent_color: options.accent_color} : {}), ...(options.compact ? {compact: true} : {}), ...(options.camera_height ? {camera_height: options.camera_height, camera_fit: 'cover'} : {}), ...(full ? {} : { show: show ?? ['job'] }) };
 }
 export async function waitForElement(tag: string, signal: AbortSignal, milliseconds = 5000): Promise<void> {
   if (signal.aborted) throw new DOMException('Card closed', 'AbortError');
@@ -40,9 +40,9 @@ export class OfficialCard extends LitElement {
   setConfig(config: OfficialConfig): void {
     if (!config || typeof config !== 'object') throw new Error('Official card composition needs configuration.');
     if (config.sections) normalizeConfig({ popup: { controls: config.sections } });
-    const style = normalizeConfig({ appearance: config.appearance ?? 'theme', accent_color: config.accent_color ?? '#ff5b43' });
+    const style = normalizeConfig({ appearance: config.appearance ?? 'theme', accent_color: config.accent_color ?? '#ff5b43', camera: config.camera });
     this.config = { device: config.device, sections: config.sections ? [...config.sections] : undefined, full: config.full === true,
-      appearance: style.appearance, accent_color: style.accent_color, compact: config.compact === true,
+      camera: style.camera, appearance: style.appearance, accent_color: style.accent_color, compact: config.compact === true,
       camera_height: typeof config.camera_height === 'number' && Number.isFinite(config.camera_height) ? Math.max(160,Math.min(600,config.camera_height)) : undefined };
     this.setAttribute('appearance', style.appearance);
     this.ensureChild();
@@ -75,7 +75,8 @@ export class OfficialCard extends LitElement {
     const printers = discoverPrinters(this._hass);
     const device = this.config.device ?? (printers.length === 1 ? printers[0].id : undefined);
     if (!device) { this.error = 'Choose one configured Ironoxx printer in the visual editor before composing controls.'; this.loading = false; this.requestUpdate(); return; }
-    const config = officialCardConfig(device, this.config.sections, this.config.full, this.config);
+    const native = this.config.camera?.mode === 'webrtc' && !this.config.full && this.config.sections?.length === 1 && this.config.sections[0] === 'stage';
+    const config = native ? { ...this.config, device, type: 'custom:snapmaker-u1-showcase-native-camera' } : officialCardConfig(device, this.config.sections, this.config.full, this.config);
     const key = JSON.stringify(config);
     this.style.setProperty('--primary-color', this.config.accent_color ?? '#ff5b43');
     this.style.setProperty('--md-sys-color-primary', this.config.accent_color ?? '#ff5b43');

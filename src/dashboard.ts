@@ -31,7 +31,7 @@ export function createDashboard(value: unknown, hass: HomeAssistant, editable = 
     dashboard.views.push(setup); return dashboard;
   }
   const device = selected.id;
-  const style = {appearance:cfg.appearance,accent_color:cfg.accent_color,compact:cfg.density==='compact'};
+  const style = {camera:cfg.camera,appearance:cfg.appearance,accent_color:cfg.accent_color,compact:cfg.density==='compact'};
   const overview = view(cfg.layout === 'maintenance' ? 'Workshop' : 'Overview', 'overview', 'mdi:printer-3d');
   overview.sections.push({ type: 'grid', column_span: 1, cards: [{ ...cfg, type: `custom:snapmaker-u1-showcase-${cfg.visualization}`, device }] });
   const controls = view('Controls', 'controls', 'mdi:tune');

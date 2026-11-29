@@ -1,5 +1,5 @@
 import externalAssets from '../external-assets.json';
-export const VERSION = '0.1.0-alpha.2';
+export const VERSION = '0.1.0-alpha.3';
 export const REAPER_STUDIO_IMAGE = externalAssets.studio.url;
 export const DOMAIN = 'snapmaker_u1_card';
 export const FULL_CARD = 'snapmaker-u1-card-ironoxx';
@@ -9,26 +9,31 @@ export const PANELS = ['camera', 'job', 'toolheads', 'climate', 'motion', 'files
 export type Panel = typeof PANELS[number];
 export type Layout = 'full' | 'minimal' | 'maintenance';
 export type Visual = 'studio' | 'cutaway';
+export interface CameraConfig { mode: 'mjpeg' | 'webrtc' | 'still' }
 export interface PopupConfig { enabled: boolean; controls: string[]; filament: string[] }
 export interface ShowcaseConfig {
   type?: string; device?: string; name?: string; printer_image?: string;
   dashboard_style: 'showcase' | 'standard'; density: 'compact' | 'comfortable'; visualization: Visual; layout: Layout;
   axis_limits: Record<'x' | 'y' | 'z', [number, number]>;
-  panels?: Panel[]; popup: PopupConfig; appearance: 'theme' | 'light' | 'dark';
+  camera: CameraConfig; panels?: Panel[]; popup: PopupConfig; appearance: 'theme' | 'light' | 'dark';
   accent_color: string; show_odometer: boolean; jobs: 'completed' | 'total';
 }
 export const SECTIONS = ['stage', 'job', 'queue', 'files', 'history', 'toolheads', 'climate', 'motion', 'layer', 'spools', 'maintenance', 'mesh', 'console', 'system', 'display', 'messages', 'stats', 'charts', 'timelapse'];
 export const DEFAULTS: ShowcaseConfig = {
   visualization: 'studio', layout: 'full', dashboard_style: 'showcase', density: 'compact', printer_image: REAPER_STUDIO_IMAGE, axis_limits: { x: [0, 271], y: [0, 335], z: [-6, 275] },
+  camera: {mode: 'mjpeg'},
   popup: { enabled: true, controls: ['motion', 'climate'], filament: ['toolheads'] },
   appearance: 'dark', accent_color: '#ff5b43', show_odometer: true, jobs: 'completed'
 };
 export function normalizeConfig(value: unknown): ShowcaseConfig {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Showcase configuration must be an object.');
   const input = value as Partial<ShowcaseConfig>;
+  if (input.camera !== undefined && (!input.camera || typeof input.camera !== 'object' || Array.isArray(input.camera))) throw new Error('Camera configuration must contain a mode: mjpeg, webrtc or still.');
   const cfg: ShowcaseConfig = { ...DEFAULTS, ...input,
     axis_limits: structuredClone(input.axis_limits ?? DEFAULTS.axis_limits),
+    camera: { ...DEFAULTS.camera, ...input.camera },
     popup: { ...DEFAULTS.popup, ...input.popup } };
+  if (!['mjpeg','webrtc','still'].includes(cfg.camera.mode)) throw new Error('Camera mode must be mjpeg, webrtc or still.');
   if (!['showcase', 'standard'].includes(cfg.dashboard_style)) throw new Error('Choose Showcase or standard dashboard presentation.');
   if (!['compact', 'comfortable'].includes(cfg.density)) throw new Error('Choose compact or comfortable density.');
   if (cfg.printer_image !== undefined && (typeof cfg.printer_image !== 'string' || cfg.printer_image && !imageUrl(cfg.printer_image))) throw new Error('Printer image must be a Home Assistant /path or HTTP(S) image URL. Leave empty to use the vector.');

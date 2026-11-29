@@ -10,7 +10,7 @@ expected = {
     'README.md', 'INSTALLATION.md', 'ARCHITECTURE.md', 'COMPATIBILITY.md',
     'IMPLEMENTATION_STATUS.md', 'FEATURE_PARITY.md', 'CHANGELOG.md', 'LICENSE',
     'THIRD_PARTY_NOTICES.md', 'compatibility.json', 'external-assets.json', 'hacs.json', 'build-inputs.json',
-    'snapmaker-u1-showcase.js', 'SHA256SUMS', 'docs/preview.png', 'examples/dashboard.yaml',
+    'snapmaker-u1-showcase.js', 'SHA256SUMS', 'docs/preview.png', 'examples/dashboard.yaml', 'examples/strategy-options.yaml',
     'LICENSES/Reaper2507-MIT.txt', 'LICENSES/Ironoxx-MIT.txt',
     *[f'LICENSES/{name}-LICENSE.txt' for name in ['lit', 'lit-html', 'lit-element', '@lit-reactive-element']],
 }

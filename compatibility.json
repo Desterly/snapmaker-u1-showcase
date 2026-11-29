@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "adapterVersion": "1.1.0",
+  "adapterVersion": "1.2.0",
   "provider": "snapmaker_u1_card",
   "homeAssistant": {
     "minimum": "2026.11.0",
@@ -28,5 +28,6 @@
     "remaining",
     "finish",
     "thumbnail"
-  ]
+  ],
+  "frontendResource": "/snapmaker_u1_card/card/snapmaker-u1-card.js"
 }

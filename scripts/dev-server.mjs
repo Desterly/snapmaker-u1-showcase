@@ -10,6 +10,7 @@ const routes = new Map([
   ['/studio-reference.png', ['.cache/studio-reference.png','image/png']],
   ['/preview-camera.svg', ['examples/preview-camera.svg','image/svg+xml']],
   ['/preview-model.svg', ['examples/preview-model.svg','image/svg+xml']],
+  ['/snapmaker_u1_card/card/snapmaker-u1-card.js', ['.cache/ironoxx.js','text/javascript']],
   ['/provider.js', ['.cache/ironoxx.js', 'text/javascript']]
 ]);
 const server = createServer(async (req, res) => {
