@@ -36,6 +36,8 @@ Run checks appropriate to the change; use the actual-provider browser tests for 
 
 ## Packages
 
+HACS validation and release publishing are described in [publishing](docs/PUBLISHING.md). `npm run release:prepare` verifies the local release assets without publishing.
+
 `npm run release:local` builds the install/review ZIP from the current `dist/` and documentation. Prefer `npm run check` to build and verify everything together.
 
 After committing a clean checkout, `npm run package:github` creates a source ZIP and Git bundle of branches/tags, with checksums, under `artifacts/github/`. See [publishing](docs/PUBLISHING.md). The bundle retains history; the ZIP contains the committed source tree without local caches or `.git/`.

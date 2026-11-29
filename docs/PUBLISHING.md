@@ -1,52 +1,59 @@
-# GitHub and HACS publishing
+# HACS installation and release publishing
 
 Repository: https://github.com/Desterly/snapmaker-u1-showcase
 
-## First GitHub push
+## Repository metadata
 
-The local `main` branch contains the source, built frontend, licenses, examples, tests and GitHub Actions workflows. Generated archives, test fixtures and local editor/environment files are ignored. Existing release tags are retained locally.
-
-From the project folder, inspect and push:
+After authenticating the GitHub CLI, preview and apply the required repository metadata:
 
 ```sh
-git status --short
-git remote -v
+gh auth status
+npm run github:configure
+npm run github:configure -- --apply
+```
+
+This sets the description and topics from `package.json` and enables issues. The repository must be public. The GitHub MIT license recognition and existing README screenshot satisfy the corresponding source requirements. The official HACS action remains the authoritative validation result.
+
+## Push and validate
+
+```sh
 git push -u origin main
+gh workflow run hacs.yml --repo Desterly/snapmaker-u1-showcase --ref main
 ```
 
-`origin` should be `https://github.com/Desterly/snapmaker-u1-showcase.git`. If it has not been configured, run `git remote add origin https://github.com/Desterly/snapmaker-u1-showcase.git` first. A repository created without an initial README/license allows this first push directly. If the remote contains commits, fetch and reconcile them before pushing. Do not force-push over remote work.
+`HACS validation` runs the official `hacs/action`, category `plugin`, with no ignored checks or PR comments. It runs on pushes, PRs, weekly/manual triggers and as a reusable release gate. `Verify frontend and local release` checks types, units, build provenance, committed output, deterministic packaging and real-provider Chromium/Firefox tests.
 
-The push workflow verifies types, unit tests, the committed build, deterministic release packaging and actual-provider Chromium/Firefox tests. Review its result on GitHub. The compatibility workflow provides a weekly/manual upstream review; neither workflow publishes a release or changes compatibility metadata.
+## Publish a GitHub release
 
-Suggested repository description: **A Home Assistant workspace for the Snapmaker U1, using official Ironoxx controls.** Suggested topics: `home-assistant`, `hacs`, `lovelace`, `snapmaker`, `snapmaker-u1`, `3d-printing`.
-
-## Local handoff packages
+The prepared version is **0.1.0-alpha.5**. Existing alpha.1–alpha.4 tags are historical and remain unchanged. The new tag is created only when publishing the new release.
 
 ```sh
-npm ci
-npm run check
-# Commit all intended changes before creating the source packages.
-npm run package:github
+gh workflow run release.yml --repo Desterly/snapmaker-u1-showcase --ref main
 ```
 
-- `dist/snapmaker-u1-showcase.js`: standalone HA frontend resource.
-- `artifacts/release/`: install/review ZIP, unpacked files and checksums.
-- `artifacts/github/snapmaker-u1-showcase-source.zip`: committed source with one top-level project directory.
-- `artifacts/github/snapmaker-u1-showcase.bundle`: Git branches, tags and history. It can be cloned with `git clone snapmaker-u1-showcase.bundle snapmaker-u1-showcase`.
-- `artifacts/github/SHA256SUMS`: source package checksums.
+Or open Actions → **Publish GitHub release** → **Run workflow** on `main`. The workflow waits for HACS validation and the full verification workflow. It downloads that same run's verified build artifacts, checks their version, license, source JS and checksums, then creates a GitHub release targeting the workflow commit. A version containing `-` is marked as a prerelease. Existing version tags cause publication to fail rather than being replaced.
 
-Push the Git repository itself; uploading a ZIP through the GitHub file editor does not preserve its history. Source packages are for backup/handoff and are not HACS installation ZIPs.
+Published assets: `snapmaker-u1-showcase.js`, its `SHA256SUMS`, the review ZIP and its checksum, `LICENSE` and `THIRD_PARTY_NOTICES.md`. HACS installs the single JS resource; the ZIP is an optional review/archive package.
 
-## Future releases
+Locally, use `npm ci && npm run check && npm run release:prepare` to inspect the release plan without publishing. The `--publish` path is reserved for the gated GitHub workflow. For future releases, update the package/lockfile and runtime version, release notes, changelog and manual-resource cache example; check, commit, push, then run the workflow.
 
-Keep existing version tags immutable. For a new product release, update the package/lockfile and `src/config.ts` version, changelog and installation cache example. Run checks, commit, then create the matching version tag. Attach the standalone `snapmaker-u1-showcase.js`, its checksum, license notices and optionally the review ZIP to a GitHub release. Use a prerelease designation while the product remains alpha. Historical tags refer to their original source/build, not the later documentation preparation commit.
+## Install as a HACS custom repository
 
-A release is a separate action from the first source push. No automatic release workflow or marketplace submission is configured.
+In HACS → top-right menu → **Custom repositories**, add `https://github.com/Desterly/snapmaker-u1-showcase` as **Dashboard**, then download it. Select the default branch or enable beta versions for alpha releases. See [installation and migration](../INSTALLATION.md). Custom installation is independent of default-marketplace inclusion.
 
-## HACS preparation
+## Default-marketplace submission
 
-[HACS dashboard-plugin requirements](https://www.hacs.xyz/docs/publish/plugin/) require a built JavaScript file in `dist/` or the repository root matching the repository name. This repository supplies `dist/snapmaker-u1-showcase.js`, root `hacs.json`, a README and license. Default-branch downloading is enabled for initial custom-repository testing.
+Before submitting to [hacs/default](https://github.com/hacs/default), confirm:
 
-Once the code is public on GitHub, add the repository URL through HACS **Custom repositories**, category **Dashboard**. Test installation, resource registration, dashboard creation, updates and removal on a real HA instance. Keep the Ironoxx prerequisite explicit. A release marked as prerelease may require selecting beta versions in HACS.
+- Public repository, description and topics present, issues enabled, MIT recognized by GitHub.
+- `HACS validation` passes with no errors or ignored checks.
+- A full GitHub release exists after the validation run, with the correct standalone JS asset.
+- Real HACS installation, resource registration, dashboard creation, update and removal work with the separately installed Ironoxx prerequisite.
 
-Default-marketplace inclusion is a separate review. Before requesting it, verify the [general requirements](https://www.hacs.xyz/docs/publish/start/) and [default-repository submission process](https://www.hacs.xyz/docs/publish/include/), set the GitHub description/topics, run the current HACS validation action and resolve its findings. Only public GitHub repositories work with HACS. Passing the local build does not establish marketplace acceptance.
+Then add `Desterly/snapmaker-u1-showcase` in alphabetical order to the `plugin` list in a fork of `hacs/default` and complete its current PR template. Submit from a branch based on their current default branch and allow maintainer edits. Acceptance is managed by HACS; publishing a repository/release does not automatically list it in the marketplace.
+
+References: [plugin structure](https://www.hacs.xyz/docs/publish/plugin/), [general requirements](https://www.hacs.xyz/docs/publish/start/), [HACS action](https://www.hacs.xyz/docs/publish/action/) and [submission requirements](https://www.hacs.xyz/docs/publish/include/).
+
+## Source handoff packages
+
+After committing a clean checkout, `npm run package:github` creates a source ZIP, Git bundle and checksums under ignored `artifacts/github/`. `npm run check` creates install/review packages under `artifacts/release/`. Source packages retain the committed source/history for backup; they are not HACS installation ZIPs.

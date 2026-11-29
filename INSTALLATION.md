@@ -4,25 +4,38 @@
 
 Configure the official [Ironoxx integration](https://github.com/Ironoxx/ha-snapmaker-u1-card) first, including its frontend resource. The development target is Ironoxx 2.4.1 and HA 2026.11+. Use a browser supporting ES2022, native dialog, container queries and custom elements. The maintainer has reviewed the layout in Home Assistant; HACS installation and hardware behavior still require live validation. See the [compatibility checklist](docs/development/COMPATIBILITY.md).
 
-For the current manual installation, use the steps below. Once the public GitHub branch is pushed, add `https://github.com/Desterly/snapmaker-u1-showcase` as a HACS custom repository with category **Dashboard**. It is not yet included in the default HACS marketplace. Reload an existing Home Assistant dashboard after resource installation, then open Settings → Dashboards → Add dashboard → Community dashboards → Snapmaker U1 Showcase. Select printer, visualization, layout, panels and popup sections in the visual editor. Create a dashboard with its own URL. See [GitHub and HACS publishing](docs/PUBLISHING.md).
+## Install through HACS
 
-HACS owns the Showcase resource in normal storage mode. Ironoxx owns its own resource and auxiliary language/renderer assets. Keep both products separately updated. MJPEG/still remains the default. Alpha.3 supports native Ironoxx WebRTC in a dedicated camera frame; HA-stream/RTSP remains disabled. See the camera section below. Do not copy the official bundle into Showcase. If the community choice does not appear, reload after the resource is registered, inspect Resources and open the Showcase diagnostics card. UI labels can vary with HA/HACS versions and remain a live-validation item.
+1. In HACS, select the top-right menu → **Custom repositories**.
+2. Add `https://github.com/Desterly/snapmaker-u1-showcase`, category **Dashboard**.
+3. Open **Snapmaker U1 Showcase** and download it. The default branch is available; alpha releases may require enabling beta versions in HACS.
+4. Reload the frontend so its resource registers, then open Settings → Dashboards → Add dashboard → Community dashboards → Snapmaker U1 Showcase. Select printer, visualization, layout, panels and popup sections in the visual editor.
+
+The resource URL is `/hacsfiles/snapmaker-u1-showcase/snapmaker-u1-showcase.js`. HACS normally manages it in storage mode. Check dashboard Resources if the strategy does not appear; add it as a JavaScript module only if absent. YAML-managed resources are described below. Keep the separately registered Ironoxx resource.
+
+### Migrate from the manual resource
+
+Save your existing strategy options. After HACS has installed its resource, remove the old `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?...` entry from dashboard Resources, so only the HACS Showcase module remains. Fully reload the browser. Existing dashboard strategy options and element names are unchanged. The old file can be kept as a rollback copy; its resource entry should remain disabled while HACS owns the installation.
+
+Custom-repository installation is available before default-marketplace inclusion. Marketplace listing requires passing HACS validation, a GitHub release and HACS maintainers' review; see [publishing](docs/PUBLISHING.md).
+
+HACS owns the Showcase resource in normal storage mode. Ironoxx owns its own resource and auxiliary language/renderer assets. Keep both products separately updated. MJPEG/still remains the default. Showcase supports native Ironoxx WebRTC in a dedicated camera frame; HA-stream/RTSP remains disabled. See the camera section below. Do not copy the official bundle into Showcase. If the community choice does not appear, reload after the resource is registered, inspect Resources and open the Showcase diagnostics card. UI labels can vary with HA/HACS versions and remain a live-validation item.
 
 ## Manual installation
 
 The built frontend is installable as a local custom resource. Build it from the checkout, or use the supplied local review package.
 
-1. Build with `npm ci && npm run check`, or use the supplied unpacked release under `artifacts/release/v0.1.0-alpha.4/`. Check `SHA256SUMS` (for example, `sha256sum -c SHA256SUMS` inside that directory).
+1. Build with `npm ci && npm run check`, or use the supplied unpacked release under `artifacts/release/v0.1.0-alpha.5/`. Check `SHA256SUMS` (for example, `sha256sum -c SHA256SUMS` inside that directory).
 2. Copy **only** `snapmaker-u1-showcase.js` into the test instance's `/config/www/snapmaker-u1-showcase/`. No image files need to be copied for the default presentation. Studio references the pinned Reaper image over HTTPS; you can use your existing local image as described below. Keep accompanying license notices with your copy.
-3. In the test instance's dashboard Resources UI, add `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.4` as **JavaScript module**. Keep the official Ironoxx integration resource registered as well. A resource reload/full browser reload loads the new constructors.
+3. In the test instance's dashboard Resources UI, add `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.5` as **JavaScript module**. Keep the official Ironoxx integration resource registered as well. A resource reload/full browser reload loads the new constructors.
 4. Create a new Community dashboard as above. Review diagnostics and the live checklist before any physical-printer control. No part of this installation is performed by this repository's scripts.
 
 The ZIP is a review/install archive; it is not the newer HA 2026.12-only frontend ZIP installation format. GitHub releases should attach the standalone JS file with its exact name. This project uses standard `dist/` plugin discovery and `hacs.json`, without requiring that newer format.
 
 
-## Upgrade to alpha.4
+## Upgrade to alpha.5
 
-Replace the Showcase JS resource with `dist/snapmaker-u1-showcase.js` from this checkout or release and change the local resource URL to `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.4`. Fully reload the browser to replace registered constructors. No HA backend restart is needed for this frontend update. Existing strategy options are retained. Alpha.4 automatically moves the emergency stop into **Safety**, to the right of Filament management at desktop width; no strategy YAML change is required. Motion & tools remains beneath Safety. On smaller screens the panels stack. Home Assistant has two YAML editors with different formats:
+Replace the Showcase JS resource with `dist/snapmaker-u1-showcase.js` from this checkout or release and change the local resource URL to `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.5`. Fully reload the browser to replace registered constructors. No HA backend restart is needed for this frontend update. Existing strategy options are retained. The managed workspace places the emergency stop into **Safety**, to the right of Filament management at desktop width; no strategy YAML change is required. Motion & tools remains beneath Safety. On smaller screens the panels stack. Home Assistant has two YAML editors with different formats:
 
 - **Edit dashboard → Edit in YAML** (the strategy-settings dialog): paste only the strategy options, beginning with `type:`. Use the first example below.
 - **Full-dashboard raw configuration or dashboard YAML file**: use the outer `title:` and `strategy:` wrapper in the second example. Keep it at the dashboard root, outside `views:`.

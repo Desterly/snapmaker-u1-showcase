@@ -14,16 +14,27 @@ Tools and material, the printer camera, and print progress share a compact works
 - Dark, light and Home Assistant theme support, with desktop/tablet/mobile layouts.
 - Current official controls and confirmations, composed from Ironoxx cards.
 
-**Current version: 0.1.0-alpha.4.** Development target: Home Assistant 2026.11+ and Ironoxx 2.4.1. The layout has been reviewed by the maintainer in Home Assistant. Automated tests use the actual Ironoxx frontend with synthetic HA state; HACS installation and physical-printer behavior still require live validation. HA-stream/RTSP playback remains disabled.
+**Current version: 0.1.0-alpha.5.** Development target: Home Assistant 2026.11+ and Ironoxx 2.4.1. The layout has been reviewed by the maintainer in Home Assistant. Automated tests use the actual Ironoxx frontend with synthetic HA state; HACS installation and physical-printer behavior still require live validation. HA-stream/RTSP playback remains disabled.
 
-## Installation
+## Installation through HACS
 
-Configure Ironoxx first, including its frontend resource. Showcase is a separate frontend and does not replace the integration.
+[![Add Snapmaker U1 Showcase to HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Desterly&repository=snapmaker-u1-showcase&category=plugin)
 
-For the current manual installation, copy [dist/snapmaker-u1-showcase.js](dist/snapmaker-u1-showcase.js) into `/config/www/snapmaker-u1-showcase/`, then add this dashboard resource as a **JavaScript module**:
+1. Configure the [Ironoxx integration](https://github.com/Ironoxx/ha-snapmaker-u1-card), including its frontend resource.
+2. In HACS, open the top-right menu → **Custom repositories**. Add `https://github.com/Desterly/snapmaker-u1-showcase` with type **Dashboard**.
+3. Open **Snapmaker U1 Showcase** and download it. Select the default branch initially, or enable beta versions to select an alpha release once published.
+4. Fully reload the frontend, then create a dashboard using the **Snapmaker U1 Showcase** strategy.
+
+HACS installs the module at `/hacsfiles/snapmaker-u1-showcase/snapmaker-u1-showcase.js`. If you previously used a `/local/` Showcase resource, remove that old resource entry once the HACS resource is registered, then reload. Keep the official Ironoxx resource. Your existing dashboard options can stay in place.
+
+The repository can be installed as a custom repository; default-marketplace listing is a separate HACS review. See [installation and migration](INSTALLATION.md).
+
+## Manual installation
+
+For installation without HACS, copy [dist/snapmaker-u1-showcase.js](dist/snapmaker-u1-showcase.js) into `/config/www/snapmaker-u1-showcase/`, then add this dashboard resource as a **JavaScript module**:
 
 ```text
-/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.4
+/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.5
 ```
 
 Fully reload the browser, then create a dashboard using the **Snapmaker U1 Showcase** strategy. For an existing strategy-settings YAML editor, use [examples/strategy-options.yaml](examples/strategy-options.yaml). A complete dashboard YAML file uses [examples/dashboard.yaml](examples/dashboard.yaml).
@@ -37,11 +48,11 @@ camera:
 
 No printer IP, camera URL or extra WebRTC card is required. Ironoxx supplies signaling, playback and fallback. The managed workspace keeps the emergency stop and its confirmation in **Safety**.
 
-The repository is being prepared for GitHub. Once the public `main` branch is pushed, it can be tested as a HACS custom **Dashboard** repository using `https://github.com/Desterly/snapmaker-u1-showcase`. It is not currently listed in the default HACS marketplace. See [installation, upgrades and removal](INSTALLATION.md).
+See [installation, upgrades and removal](INSTALLATION.md) for resource ownership and troubleshooting.
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for builds, tests and the synthetic preview, and [publishing](docs/PUBLISHING.md) for the first GitHub push, source packages and future HACS submission.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for builds, tests and the synthetic preview, and [publishing](docs/PUBLISHING.md) for release publishing, source packages and the HACS submission checklist.
 
 [Architecture](docs/development/ARCHITECTURE.md) · [Compatibility](docs/development/COMPATIBILITY.md) · [Feature ledger](docs/development/FEATURE_PARITY.md) · [Validation history](docs/development/IMPLEMENTATION_STATUS.md).
 

@@ -1,3 +1,11 @@
+# HACS distribution — 28 November 2026
+
+Prepared version 0.1.0-alpha.5 for HACS custom-repository installation. Added official HACS validation (`category: plugin`, no ignores/comments), reusable CI, a manual release gate using same-run verified artifacts, repository metadata tooling, an add-to-HACS link and manual-to-HACS migration instructions. The release publisher checks artifact/source equality, version, licenses, checksums and immutable tag names; alpha versions remain prereleases.
+
+Source UI/control behavior is unchanged from alpha.4. The independent version and displayed version are updated for the new distribution checkpoint. Original attribution and upstream copyright notices remain embedded and packaged. Default-marketplace acceptance requires successful public HACS validation, a GitHub release, real HACS installation checks and maintainers' review.
+
+---
+
 # Upstream attribution — 28 November 2026
 
 The README now names and links both Ironoxx/ha-snapmaker-u1-card and Reaper2507/snapmaker-u1-homeassistant as the upstream work adapted by Showcase. The root MIT License retains Ironoxx and Reaper2507 & Contributors copyright lines alongside the Showcase additions. Original upstream MIT license files remain unchanged.

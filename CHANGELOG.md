@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — GitHub preparation and attribution
+## 0.1.0-alpha.5 — 28 November 2026
+
+- Add HACS custom-repository installation and migration instructions, with an add-to-HACS link.
+- Add the official HACS validation workflow without ignored checks, plus repository metadata tooling.
+- Add a manual GitHub release workflow gated by HACS validation and the full build/Chromium/Firefox checks; publish the verified single-JS asset and checksums.
+- Version the first HACS-oriented package as alpha.5 while preserving alpha.4 workspace behavior and the upstream attribution.
+
+## Earlier preparation — GitHub and attribution
 
 - Credit Ironoxx and Reaper2507 explicitly in the README, root MIT License and provenance notices; include both upstream credits and the full project license in the standalone JS.
 - Organize development documentation under `docs/development/` and add contributor/first-push instructions.
