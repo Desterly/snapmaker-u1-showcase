@@ -21,9 +21,9 @@ The bundled Studio vector fallback is original Showcase artwork. The official co
 
 ### Studio photograph
 
-Studio references Reaper's original `homeassistant/www/studio.png` at the revision above through an immutable external URL. `external-assets.json` records its source URL, SHA-256 and reference policy. The repository carries MIT; the image's asset-specific original provenance remains unverified, so the raster is referenced externally and excluded from the source and release packages. An image error switches to the bundled vector fallback. Users may select an existing image on their own HA instance.
+Studio references Reaper's original `homeassistant/www/studio.png` at the revision above through an immutable external URL. `external-assets.json` records its source URL, SHA-256 and reference policy. The repository carries MIT; the image's asset-specific original provenance remains unverified, so the original `studio.png` is referenced externally and excluded as a standalone asset from source and release packages. An image error switches to the bundled vector fallback. Users may select an existing image on their own HA instance.
 
-Browser tests may serve the original image from ignored `.cache/`. The packaged documentation screenshot uses the vector fallback; photographic workspace screenshots are local review artifacts.
+Browser tests may serve the original image from ignored `.cache/`. The README documentation screenshot in `docs/workspace-studio.png` shows the current browser-rendered Studio workspace, including Reaper2507’s attributed printer image. Its camera, print preview and telemetry are synthetic. This documentation screenshot is included in source/review packages; the standalone printer image remains an external runtime reference.
 
 ## Showcase additions
 

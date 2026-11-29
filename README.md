@@ -6,7 +6,9 @@ Ironoxx provides the integration, printer data, official controls, safety confir
 
 Tools and material, the printer camera, and print progress share a compact workspace. Filament management sits beside a dedicated Safety panel, with Motion & tools below it. Studio uses Reaper2507’s external printer image with live overlays; Cutaway and the image fallback use vector artwork.
 
-![Showcase workspace with vector artwork and synthetic telemetry](docs/preview.png)
+![Current Studio workspace with Reaper2507’s printer image and the separate Safety panel](docs/workspace-studio.png)
+
+*Current Studio layout using Reaper2507’s printer image. Camera, print preview and telemetry are synthetic demo data.*
 
 - Live tool, material, temperature, position and usage information.
 - MJPEG/still viewing or opt-in Ironoxx native WebRTC with official fallback.
