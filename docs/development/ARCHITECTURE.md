@@ -1,6 +1,6 @@
 # Architecture
 
-Showcase is a frontend-only product. The official Ironoxx integration owns all printer I/O, controls, safety checks, camera transport and business logic.
+Showcase adapts the work of [Ironoxx](https://github.com/Ironoxx/ha-snapmaker-u1-card) and [Reaper2507](https://github.com/Reaper2507/snapmaker-u1-homeassistant); see [attribution](../../THIRD_PARTY_NOTICES.md). It is a frontend-only product. The official Ironoxx integration owns all printer I/O, controls, safety checks, camera transport and business logic.
 
 - `src/data/ironoxx.ts`: small typed provider adapter; no copied upstream model or private card inheritance.
 - `src/config.ts`: validated product configuration; display limits never authorize movement.

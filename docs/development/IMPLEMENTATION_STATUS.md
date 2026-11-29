@@ -1,3 +1,11 @@
+# Upstream attribution — 28 November 2026
+
+The README now names and links both Ironoxx/ha-snapmaker-u1-card and Reaper2507/snapmaker-u1-homeassistant as the upstream work adapted by Showcase. The root MIT License retains Ironoxx and Reaper2507 & Contributors copyright lines alongside the Showcase additions. Original upstream MIT license files remain unchanged.
+
+The build embeds the full project MIT notice and both repository URLs in the standalone JS, alongside its existing Lit licenses. Distribution and release audits verify notice retention. Runtime source and behavior are unchanged; the JS changes only by the added attribution/license comment. Historical alpha tags remain attached to their existing commits. The GitHub source and review packages are refreshed from this attribution checkpoint.
+
+---
+
 # GitHub preparation — 28 November 2026
 
 The maintainer approved the current layout for the first GitHub push. Application source and the alpha.4 JS checksum remain unchanged. Development documents now live in this directory; root files focus on installation, licensing, contribution and the changelog. The sections below preserve historical development evidence and may describe earlier limitations or pre-publication state.

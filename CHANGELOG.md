@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased — GitHub preparation
+## Unreleased — GitHub preparation and attribution
 
+- Credit Ironoxx and Reaper2507 explicitly in the README, root MIT License and provenance notices; include both upstream credits and the full project license in the standalone JS.
 - Organize development documentation under `docs/development/` and add contributor/first-push instructions.
 - Add repository metadata, source ZIP/Git-bundle handoff packaging, and default-branch HACS custom-repository support.
-- Keep the alpha.4 frontend behavior and existing version tags unchanged. Refresh review packages for the reorganized documentation; original local artifacts are backed up separately.
+- Keep the alpha.4 frontend behavior and existing version tags unchanged; the standalone JS adds license/attribution comments. Refresh review packages for the reorganized documentation; original local artifacts are backed up separately.
 
 ## 0.1.0-alpha.4 — 28 November 2026
 

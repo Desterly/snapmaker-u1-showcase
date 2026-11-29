@@ -1,14 +1,36 @@
-# Notices and asset provenance
+# Attribution, licenses and asset provenance
 
-- Cutaway SVG geometry is adapted from Reaper2507/snapmaker-u1-homeassistant, revision 724a7c9d4b9763eeb4d4514b5a0303a717044c57, unique `legacyDiagram` function in homeassistant/www/u1-fusion-showcase.u1.js. Copyright (c) 2026 Reaper2507 & Contributors; MIT notice in LICENSES/Reaper2507-MIT.txt. It lies in the independently authored hero tail after the copied upstream bundle. Only this vector visualization is reused, not the bundled core.
-- The bundled Studio vector fallback is original artwork, inspired by the functional arrangement and warm industrial palette. It does not bundle Reaper's studio.png or close-up.png. Their asset-specific provenance is unresolved; neither is in the release.
-- Official Ironoxx frontend/backend code is NOT distributed. It is an external prerequisite and may be loaded only in ignored test cache. Its MIT notice is retained as attribution in LICENSES/Ironoxx-MIT.txt, not a claim that its code is bundled.
-- Lit and its runtime dependencies are distributed under their respective BSD licenses; the release packager includes the installed license texts. Other dependencies are development-only.
+Snapmaker U1 Showcase is a community adaptation bringing together the work of [Ironoxx/ha-snapmaker-u1-card](https://github.com/Ironoxx/ha-snapmaker-u1-card) and [Reaper2507/snapmaker-u1-homeassistant](https://github.com/Reaper2507/snapmaker-u1-homeassistant). Both source repositories use the MIT License. The root [LICENSE](LICENSE) retains both upstream copyright notices and credits the Showcase additions. The original license texts are preserved unchanged in `LICENSES/`.
 
-This is an independent community project, not an official Snapmaker or Ironoxx product. Snapmaker names identify compatible hardware.
+## Ironoxx
 
-## Alpha.2 external Studio reference
+Source: [Ironoxx/ha-snapmaker-u1-card](https://github.com/Ironoxx/ha-snapmaker-u1-card). Copyright (c) 2026 Ironoxx. Original notice: [LICENSES/Ironoxx-MIT.txt](LICENSES/Ironoxx-MIT.txt).
 
-At the user's request, Studio now displays Reaper2507's original `homeassistant/www/studio.png` through an immutable external URL at revision `724a7c9d4b9763eeb4d4514b5a0303a717044c57`. Source repository: https://github.com/Reaper2507/snapmaker-u1-homeassistant. The repository carries MIT; asset-specific original provenance remains unverified. Consequently this release references the image but does not embed or package the raster. Users can use the image already installed on their own HA instance. `external-assets.json` records the URL, SHA-256 and policy. A network/image failure falls back to the bundled original vector.
+Ironoxx provides the integration, printer data contracts, registered frontend cards, controls, safety confirmations, camera transport and fallback. Showcase adapts its presentation around those contracts and composes the installed official cards through their public configuration and lifecycle. The current integration and its frontend are loaded as external prerequisites. The pinned source and frontend checksum used for compatibility tests are recorded in `compatibility.json`; test-only copies remain in ignored cache files.
 
-The four spool mask paths, anchor coordinates and tint-matrix technique are adapted from Reaper's independently authored Showcase tail in that same revision, retaining its MIT notice. No Ironoxx implementation is copied. Browser tests may serve the original image from ignored `.cache/` only; it is excluded from Git and release archives. The packaged documentation screenshot uses the bundled vector fallback; photographic workspace screenshots are local review artifacts only.
+## Reaper2507 & Contributors
+
+Source: [Reaper2507/snapmaker-u1-homeassistant](https://github.com/Reaper2507/snapmaker-u1-homeassistant), revision `724a7c9d4b9763eeb4d4514b5a0303a717044c57`. Copyright (c) 2026 Reaper2507 & Contributors. Original notice: [LICENSES/Reaper2507-MIT.txt](LICENSES/Reaper2507-MIT.txt).
+
+The Showcase design is adapted from Reaper's workspace. Reused code comes from its independently authored visualization portion in `homeassistant/www/u1-fusion-showcase.u1.js`:
+
+- Cutaway SVG geometry from the `legacyDiagram` function.
+- Four Studio spool-mask paths, anchor coordinates and the tint-matrix technique.
+
+The bundled Studio vector fallback is original Showcase artwork. The official control implementation continues to come from the separately installed Ironoxx frontend.
+
+### Studio photograph
+
+Studio references Reaper's original `homeassistant/www/studio.png` at the revision above through an immutable external URL. `external-assets.json` records its source URL, SHA-256 and reference policy. The repository carries MIT; the image's asset-specific original provenance remains unverified, so the raster is referenced externally and excluded from the source and release packages. An image error switches to the bundled vector fallback. Users may select an existing image on their own HA instance.
+
+Browser tests may serve the original image from ignored `.cache/`. The packaged documentation screenshot uses the vector fallback; photographic workspace screenshots are local review artifacts.
+
+## Showcase additions
+
+Copyright (c) 2026 Desterly and Snapmaker U1 Showcase contributors. The independent typed adapter, dashboard strategy, layout, lifecycle composition, camera isolation, diagnostics and original vector fallback are distributed under the root MIT License. The built JS includes the project license and both upstream adaptation credits.
+
+## Other dependencies
+
+Lit and its runtime dependencies use their respective BSD licenses. Full license texts are embedded in the standalone JS and included in the review package. Other dependencies are used for development only.
+
+This is an independent community project. Snapmaker names identify compatible hardware; the project is not an official Snapmaker product.

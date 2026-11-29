@@ -1,6 +1,8 @@
 # Snapmaker U1 Showcase
 
-A Home Assistant dashboard for the Snapmaker U1, built around the official [Ironoxx integration](https://github.com/Ironoxx/ha-snapmaker-u1-card).
+A Home Assistant dashboard for the Snapmaker U1, adapted from the work in **[Ironoxx/ha-snapmaker-u1-card](https://github.com/Ironoxx/ha-snapmaker-u1-card)** and **[Reaper2507/snapmaker-u1-homeassistant](https://github.com/Reaper2507/snapmaker-u1-homeassistant)**.
+
+Ironoxx provides the integration, printer data, official controls, safety confirmations and camera implementation. Reaper2507 provides the Showcase design foundation, adapted Cutaway geometry and Studio overlay techniques, and the externally referenced printer image. Showcase brings these together in its own dashboard layout and adapter; the current Ironoxx integration remains a separately installed prerequisite.
 
 Tools and material, the printer camera, and print progress share a compact workspace. Filament management sits beside a dedicated Safety panel, with Motion & tools below it. Studio uses Reaper2507’s external printer image with live overlays; Cutaway and the image fallback use vector artwork.
 
@@ -45,6 +47,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for builds, tests and the synthetic previ
 
 ## License and attribution
 
-MIT. Showcase composes registered official cards; it does not bundle Ironoxx, subclass private provider classes, poll the printer or implement G-code controls.
+Released under the [MIT License](LICENSE), retaining the upstream copyright notices:
 
-The attributed Cutaway retains Reaper2507’s MIT notice. Studio references Reaper’s original image externally; the raster is excluded from the source and release packages, with a bundled vector fallback. Lit licenses are embedded in the JS and included in the release package. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Ironoxx** — [ha-snapmaker-u1-card](https://github.com/Ironoxx/ha-snapmaker-u1-card); [original MIT notice](LICENSES/Ironoxx-MIT.txt).
+- **Reaper2507 & Contributors** — [snapmaker-u1-homeassistant](https://github.com/Reaper2507/snapmaker-u1-homeassistant); [original MIT notice](LICENSES/Reaper2507-MIT.txt).
+- **Desterly and Snapmaker U1 Showcase contributors** — the Showcase-specific additions and adaptations.
+
+The standalone JS includes these adaptation credits and the project license. Lit’s license texts are also embedded and included in the review package. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the reused elements, source revisions and image attribution.

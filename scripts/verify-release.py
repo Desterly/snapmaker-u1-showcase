@@ -28,6 +28,8 @@ with zipfile.ZipFile(archive) as z:
         digest, name = row.split('  ', 1)
         assert hashlib.sha256(z.read(name)).hexdigest() == digest, name
     assert z.read('snapmaker-u1-showcase.js') == pathlib.Path('dist/snapmaker-u1-showcase.js').read_bytes()
+    for notice in ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'LICENSES/Ironoxx-MIT.txt', 'LICENSES/Reaper2507-MIT.txt']:
+        assert z.read(notice) == pathlib.Path(notice).read_bytes(), notice
     assert json.loads(z.read('hacs.json'))['filename'] == 'snapmaker-u1-showcase.js'
 assert hashlib.sha256(archive.read_bytes()).hexdigest() == pathlib.Path(str(archive) + '.sha256').read_text().split()[0]
 print(f'Release ZIP verified: {len(expected)} exact allowlisted files, all checksums and deterministic metadata.')

@@ -9,6 +9,8 @@ assert(inputs.length > 10);
 for (const input of inputs) assert(['compatibility.json','external-assets.json'].includes(input) || input.startsWith('src/') || runtime.test(input), `Unexpected build input: ${input}`);
 const artifact = await readFile('dist/snapmaker-u1-showcase.js','utf8');
 assert(artifact.includes(`Showcase ${pkg.version}`));
+assert(artifact.includes((await readFile('LICENSE','utf8')).trim()), 'Standalone resource must retain the complete project MIT notice');
+for (const upstream of ['Ironoxx/ha-snapmaker-u1-card','Reaper2507/snapmaker-u1-homeassistant']) assert(artifact.includes(`https://github.com/${upstream}`), `Missing upstream adaptation credit: ${upstream}`);
 assert(!artifact.includes('sourceMappingURL='));
 assert(Buffer.byteLength(artifact) < 250_000, 'Review unexpected artifact size; do not bundle the provider');
 for (const signature of ['class SnapmakerU1Card', '_tickCamera()', '_resolveEntities()', 'send_gcode', 'printer/gcode/script', 'u1-fusion-showcase-ironoxx']) assert(!artifact.includes(signature), `Forbidden embedded provider/control signature: ${signature}`);
