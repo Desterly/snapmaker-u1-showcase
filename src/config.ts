@@ -1,5 +1,5 @@
 import externalAssets from '../external-assets.json';
-export const VERSION = '0.1.0-alpha.3';
+export const VERSION = '0.1.0-alpha.4';
 export const REAPER_STUDIO_IMAGE = externalAssets.studio.url;
 export const DOMAIN = 'snapmaker_u1_card';
 export const FULL_CARD = 'snapmaker-u1-card-ironoxx';

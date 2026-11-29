@@ -1,8 +1,8 @@
 # Snapmaker U1 Showcase
 
-An independent Home Assistant frontend with a compact, dark workspace for your Snapmaker U1. A full-width layout keeps Tools & material, Printer camera and Print job in three aligned desktop columns, with filament and motion controls underneath. Studio uses Reaper2507’s original external printer image with live overlays; Cutaway and the offline image fallback use vectors. Both show tools, material, physical mount, positions and usage. Tap the printer to open the current official Ironoxx controls. A native dashboard strategy creates Full, Minimal or Maintenance dashboards with a visual editor.
+An independent Home Assistant frontend with a compact, dark workspace for your Snapmaker U1. A full-width layout keeps Tools & material, Printer camera and Print job in three aligned desktop columns, with filament controls and a Safety panel underneath. Motion & tools sits below Safety. Studio uses Reaper2507’s original external printer image with live overlays; Cutaway and the offline image fallback use vectors. Both show tools, material, physical mount, positions and usage. Tap the printer to open the current official Ironoxx controls. A native dashboard strategy creates Full, Minimal or Maintenance dashboards with a visual editor.
 
-**Development release: v0.1.0-alpha.3.** Locally tested in Chromium against the actual Ironoxx 2.4.1 frontend, using synthetic HA state and helpers. The user confirmed alpha.1 loads and functions in Home Assistant; this alpha.3 still needs live layout validation. Controlled HA/HACS and camera-stream checks remain pending. MJPEG remains the default; alpha.3 adds opt-in native Ironoxx WebRTC in an isolated camera frame with browser-owned cleanup. HA-stream/RTSP playback remains disabled. This repository has no remote and this alpha has not been published to HACS.
+**Development release: v0.1.0-alpha.4.** Locally tested in Chromium against the actual Ironoxx 2.4.1 frontend, using synthetic HA state and helpers. The user confirmed alpha.1 loads and functions in Home Assistant; this alpha.4 still needs live layout validation. Controlled HA/HACS and camera-stream checks remain pending. MJPEG remains the default; alpha.4 retains opt-in native Ironoxx WebRTC in an isolated camera frame with browser-owned cleanup. HA-stream/RTSP playback remains disabled. This repository has no remote and this alpha has not been published to HACS.
 
 ![Compact Showcase workspace using the bundled vector fallback and synthetic telemetry](docs/preview.png)
 
@@ -42,4 +42,6 @@ MIT; original Cutaway geometry retains Reaper2507's MIT notice. Studio reference
 
 [Strategy-settings YAML for Edit dashboard](examples/strategy-options.yaml) · [Full-dashboard YAML](examples/dashboard.yaml). Use `dashboard_style: standard` for native sections instead of the full-width workspace. Editable snapshot export always produces separate native cards.
 
-For Ironoxx native WebRTC, choose **Camera transport → Ironoxx native WebRTC** in the visual editor, or set `camera: {mode: webrtc}` in strategy options. Install the alpha.3 JS and reload first. The existing printer supplies the camera and signaling; no IP or stream URL is required.
+For Ironoxx native WebRTC, choose **Camera transport → Ironoxx native WebRTC** in the visual editor, or set `camera: {mode: webrtc}` in strategy options. Install the alpha.4 JS and reload first. The existing printer supplies the camera and signaling; no IP or stream URL is required.
+
+The managed workspace places the official emergency stop in **Safety**, beside Filament management on desktop and stacked on mobile. Camera controls stay in the camera card. The Safety panel keeps Ironoxx’s warning, printer status and confirmation; it remains present in reduced-panel layouts.

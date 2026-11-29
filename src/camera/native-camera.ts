@@ -32,7 +32,7 @@ export class NativeCamera extends LitElement {
     const value = normalizeConfig(config);
     this.config = {
       device: value.device, appearance: value.appearance, accent_color: value.accent_color,
-      camera: value.camera, compact: config.compact === true,
+      emergency_stop: config.emergency_stop, camera: value.camera, compact: config.compact === true,
       camera_height: typeof config.camera_height === 'number' && Number.isFinite(config.camera_height) ? Math.max(160, Math.min(600, config.camera_height)) : undefined
     };
     this.error = '';

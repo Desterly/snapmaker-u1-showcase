@@ -12,17 +12,17 @@ HACS owns the Showcase resource in normal storage mode. Ironoxx owns its own res
 
 The release is installable as a local custom resource on a **test** Home Assistant instance. This is the development exception to the normal HACS workflow, since publishing is not authorized.
 
-1. Build with `npm ci && npm run check`, or use the supplied unpacked release under `artifacts/release/v0.1.0-alpha.3/`. Check `SHA256SUMS` (for example, `sha256sum -c SHA256SUMS` inside that directory).
+1. Build with `npm ci && npm run check`, or use the supplied unpacked release under `artifacts/release/v0.1.0-alpha.4/`. Check `SHA256SUMS` (for example, `sha256sum -c SHA256SUMS` inside that directory).
 2. Copy **only** `snapmaker-u1-showcase.js` into the test instance's `/config/www/snapmaker-u1-showcase/`. No image files need to be copied for the default presentation. Studio references the pinned Reaper image over HTTPS; you can use your existing local image as described below. Keep accompanying license notices with your copy.
-3. In the test instance's dashboard Resources UI, add `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.3` as **JavaScript module**. Keep the official Ironoxx integration resource registered as well. A resource reload/full browser reload loads the new constructors.
+3. In the test instance's dashboard Resources UI, add `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.4` as **JavaScript module**. Keep the official Ironoxx integration resource registered as well. A resource reload/full browser reload loads the new constructors.
 4. Create a new Community dashboard as above. Review diagnostics and the live checklist before any physical-printer control. No part of this installation is performed by this repository's scripts.
 
 The ZIP is a review/install archive; it is not the newer HA 2026.12-only frontend ZIP installation format. Future HACS releases should attach the standalone JS file with its exact name. This project uses standard `dist/` plugin discovery and `hacs.json`, without requiring that newer format.
 
 
-## Upgrade to alpha.3
+## Upgrade to alpha.4
 
-Replace the Showcase JS resource with `dist/snapmaker-u1-showcase.js` from this release and change the local resource URL to `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.3`. Fully reload the browser to replace registered constructors. No HA backend restart is needed for this frontend update. Existing strategy options are retained. Home Assistant has two YAML editors with different formats:
+Replace the Showcase JS resource with `dist/snapmaker-u1-showcase.js` from this release and change the local resource URL to `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.4`. Fully reload the browser to replace registered constructors. No HA backend restart is needed for this frontend update. Existing strategy options are retained. Alpha.4 automatically moves the emergency stop into **Safety**, to the right of Filament management at desktop width; no strategy YAML change is required. Motion & tools remains beneath Safety. On smaller screens the panels stack. Home Assistant has two YAML editors with different formats:
 
 - **Edit dashboard → Edit in YAML** (the strategy-settings dialog): paste only the strategy options, beginning with `type:`. Use the first example below.
 - **Full-dashboard raw configuration or dashboard YAML file**: use the outer `title:` and `strategy:` wrapper in the second example. Keep it at the dashboard root, outside `views:`.
@@ -67,9 +67,9 @@ If the original image is already installed from Reaper, add `printer_image` alon
 
 That is the path used by the original Reaper source; confirm it exists on your instance. For another image, use a `/local/...` or HTTP(S) URL in the visual editor. Spool masks/anchor positions are calibrated for Reaper’s 1536×1024 Studio image, so arbitrary images may need different overlays. Set `printer_image: ""` for the bundled vector without an external image dependency. Cutaway always uses the vector. Neither the image nor the copied Reaper frontend is shipped in the JS/ZIP.
 
-## Ironoxx native WebRTC camera (alpha.3)
+## Ironoxx native WebRTC camera (alpha.3+)
 
-Replace the JS with the alpha.3 resource and fully reload the browser. In the Showcase visual editor choose **Camera transport → Ironoxx native WebRTC (MJPEG fallback)**. For the managed **Edit dashboard → Edit in YAML** dialog, add these options alongside `type`, `layout`, etc.:
+Replace the JS with the alpha.4 resource and fully reload the browser. In the Showcase visual editor choose **Camera transport → Ironoxx native WebRTC (MJPEG fallback)**. For the managed **Edit dashboard → Edit in YAML** dialog, add these options alongside `type`, `layout`, etc.:
 
 ```yaml
 camera:
@@ -80,7 +80,7 @@ In a full-dashboard YAML file, put the same `camera` block inside `strategy`. Do
 
 This uses Ironoxx's native WebRTC for the same printer camera already configured through the integration. No new IP, entity ID, stream URL, WebRTC Camera card or go2rtc configuration is required. The integration must advertise native WebRTC and the browser must be able to reach the printer. Where it cannot connect (including Nabu Casa remote access), the official card falls back to MJPEG/still. This mode does not enable HA-stream/RTSP.
 
-The dedicated camera runs the installed official frontend in its own browsing context; navigating away, changing printer/mode or entering edit preview removes that context. The browser owns and closes its peers. No private provider methods, DOM selectors, copied provider code or new printer polling are used. Official camera actions, warnings and confirmations remain intact. The rest of the dashboard remains in the normal HA document. Full official cards and mixed-section popups retain MJPEG; dedicated single `stage` sections support the native mode.
+The dedicated camera runs the installed official frontend in its own browsing context; navigating away, changing printer/mode or entering edit preview removes that context. The browser owns and closes its peers. No private provider methods, DOM selectors, copied provider code or new printer polling are used. Official camera actions and confirmations remain intact. In the managed Showcase workspace, the emergency warning and stop are in the separate **Safety** panel beside Filament management; the camera’s duplicate is hidden through public provider configuration. Standalone/native-section cards retain their existing stop placement. The rest of the dashboard remains in the normal HA document. Full official cards and mixed-section popups retain MJPEG; dedicated single `stage` sections support the native mode.
 
 Use `camera: {mode: mjpeg}` to keep the default or `camera: {mode: still}` for still refreshes. The heading **WebRTC preferred** describes configuration; fallback remains owned by Ironoxx. If loading fails, check `/snapmaker_u1_card/card/snapmaker-u1-card.js` on the installed integration, browser frame/script policy and the retry error. All executable scripts are external resources; no inline-JavaScript policy exception is needed. Instance-scoped messages handle size/status; the HA object is passed through a same-origin bridge, not serialized into HTML.
 

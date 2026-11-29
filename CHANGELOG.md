@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.4 — 28 November 2026
+
+- Move the managed workspace emergency stop from the camera to a Safety panel beside Filament management, with Motion & tools below it. Panels adapt to tablet/mobile widths.
+- Compose the original official header, alerts, warning and confirmation using public card configuration. Preserve device scope and provider offline behavior; retain Safety in reduced layouts.
+- Apply camera stop visibility to both MJPEG/still and native WebRTC. Standalone/native-section and full official views keep their existing stop placement. No strategy YAML change is required.
+
 ## 0.1.0-alpha.3 — 28 November 2026
 
 - Add `camera.mode` and native editor selection: default MJPEG, still images, or Ironoxx native WebRTC with provider fallback.

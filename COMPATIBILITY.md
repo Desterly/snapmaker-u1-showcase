@@ -12,7 +12,7 @@ The implementation targets official Ironoxx **2.4.1** and HA **2026.11+**. These
 - [Plugin distribution](https://contributors.home-assistant.io/marketplace/guides/dashboard/): built JS resources, storage-mode resource ownership; YAML resources need manual registration.
 - [HACS plugin requirements](https://hacs.xyz/docs/publish/plugin/).
 
-Provider-specific, runtime-validated contracts: registry translation keys; machine/filament/statistics attributes; official card types and device/show options. They are exposed provider surfaces, not an independently stable SDK. HA registry WebSocket reads are isolated and may be permission/version sensitive.
+Provider-specific, runtime-validated contracts: registry translation keys; machine/filament/statistics attributes; official card types and device/show options. The managed Safety panel additionally uses the public `layout: scroll`, empty `show`, and `emergency_stop: show/hide` options; actual-provider tests cover relocation and dismissing its original confirmation. They are exposed provider surfaces, not an independently stable SDK. HA registry WebSocket reads are isolated and may be permission/version sensitive.
 
 Do not call private Ironoxx methods, import its source modules, inspect its shadow DOM, or read private global version flags. An unknown provider version gets an explicit warning. Official controls remain the only control path.
 

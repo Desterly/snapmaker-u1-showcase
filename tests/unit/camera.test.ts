@@ -28,3 +28,9 @@ it('uses external same-origin scripts and escapes frame configuration',()=>{
   expect(html).not.toContain('<script>bad()');expect(html).not.toContain('type="module">');
   expect(html).toContain('&amp;cache=3');expect(html).toContain('\\u003c/script>');
 });
+
+it('composes workspace Safety with public options without changing standalone defaults',()=>{
+  expect(officialCardConfig('device-2',[],false,{safety:true})).toMatchObject({type:'custom:snapmaker-u1-section-card',device:'device-2',show:[],layout:'scroll',emergency_stop:'show',camera_webrtc:'off'});
+  expect(officialCardConfig('device-2',['stage'],false,{emergency_stop:'hide'})).toMatchObject({show:['stage'],emergency_stop:'hide'});
+  expect(officialCardConfig('device-2',['stage'])).not.toHaveProperty('emergency_stop');
+});

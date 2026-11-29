@@ -3,13 +3,13 @@ import { FULL_CARD, SECTION_CARD, normalizeConfig, type ShowcaseConfig } from '.
 import type { CardElement, HomeAssistant } from './types';
 import { discoverPrinters } from './data/ironoxx';
 
-export interface OfficialConfig { device?: string; sections?: string[]; full?: boolean; appearance?: ShowcaseConfig['appearance']; accent_color?: string; compact?: boolean; camera_height?: number; camera?: ShowcaseConfig['camera'] }
+export interface OfficialConfig { safety?: boolean; emergency_stop?: 'show' | 'hold' | 'hide'; device?: string; sections?: string[]; full?: boolean; appearance?: ShowcaseConfig['appearance']; accent_color?: string; compact?: boolean; camera_height?: number; camera?: ShowcaseConfig['camera'] }
 export function officialCardConfig(device: string, sections?: string[], full = false, options: OfficialConfig = {}): Record<string, unknown> {
   if (!device) throw new Error('Choose a printer before opening official controls.');
   const show = sections ? normalizeConfig({ popup: { controls: sections } }).popup.controls : undefined;
   // 2.4.1 disconnect clears MJPEG/timers but does not stop WebRTC/HA streams.
   // Restrict transports through public options until upstream cleanup is verified.
-  return { type: `custom:${full ? FULL_CARD : SECTION_CARD}`, device, camera_webrtc: 'off', camera_ha_stream: 'off', camera_mode: options.camera?.mode === 'still' ? 'still' : 'auto', state_accent: false, ...(options.accent_color ? {accent_color: options.accent_color} : {}), ...(options.compact ? {compact: true} : {}), ...(options.camera_height ? {camera_height: options.camera_height, camera_fit: 'cover'} : {}), ...(full ? {} : { show: show ?? ['job'] }) };
+  return { type: `custom:${full ? FULL_CARD : SECTION_CARD}`, device, camera_webrtc: 'off', camera_ha_stream: 'off', camera_mode: options.camera?.mode === 'still' ? 'still' : 'auto', state_accent: false, ...(options.accent_color ? {accent_color: options.accent_color} : {}), ...(options.compact ? {compact: true} : {}), ...(options.camera_height ? {camera_height: options.camera_height, camera_fit: 'cover'} : {}), ...(options.emergency_stop ? {emergency_stop: options.emergency_stop} : {}), ...(full ? {} : { show: show ?? ['job'] }), ...(options.safety ? {layout: 'scroll', show: [], emergency_stop: 'show'} : {}) };
 }
 export async function waitForElement(tag: string, signal: AbortSignal, milliseconds = 5000): Promise<void> {
   if (signal.aborted) throw new DOMException('Card closed', 'AbortError');
@@ -41,7 +41,9 @@ export class OfficialCard extends LitElement {
     if (!config || typeof config !== 'object') throw new Error('Official card composition needs configuration.');
     if (config.sections) normalizeConfig({ popup: { controls: config.sections } });
     const style = normalizeConfig({ appearance: config.appearance ?? 'theme', accent_color: config.accent_color ?? '#ff5b43', camera: config.camera });
-    this.config = { device: config.device, sections: config.sections ? [...config.sections] : undefined, full: config.full === true,
+    if (config.emergency_stop !== undefined && !['show','hold','hide'].includes(config.emergency_stop)) throw new Error('Unsupported official emergency stop mode.');
+    // Non-bare layout with no sections retains the provider header, alerts and safety footer.
+    this.config = { safety: config.safety === true, emergency_stop: config.emergency_stop, device: config.device, sections: config.sections ? [...config.sections] : undefined, full: config.full === true,
       camera: style.camera, appearance: style.appearance, accent_color: style.accent_color, compact: config.compact === true,
       camera_height: typeof config.camera_height === 'number' && Number.isFinite(config.camera_height) ? Math.max(160,Math.min(600,config.camera_height)) : undefined };
     this.setAttribute('appearance', style.appearance);

@@ -1,4 +1,4 @@
-# Feature ledger — alpha.3
+# Feature ledger — alpha.4
 
 | Capability | Implemented / evidence / limitation |
 |---|---|
@@ -11,6 +11,7 @@
 | Full / Minimal / Maintenance | Native strategy/editor, compact full-width workspace with three desktop columns, dark/orange styling, native-sections alternative; actual HA creation UI remains to validate |
 | User customization | Managed layout/style/image options plus tested native-sections editable JSON export; importing into native HA raw editor remains live validation |
 | Current upstream controls and new features | Dedicated official sections plus complete official-card view; no copied v2.0 core |
+| Workspace Safety | Official warning/stop/confirmation composed separately beside filaments; camera duplicate hidden through public options; responsive rail retains motion controls; minimal/custom-panel layouts retain Safety |
 | Camera | MJPEG/still default; opt-in native WebRTC in a dedicated browser-owned camera realm. HA-stream and full/mixed-section WebRTC remain disabled; physical-printer validation pending |
 | Themes / responsive sizing | Follow HA or choose light/dark; Chromium at 360/768/1440px; no card-mod; native HA sections/app webview pending |
 | Diagnostics | Missing integration/printer/selection, disabled/missing roles, changed payload/version, identity mismatch, offline, frontend/helper errors |

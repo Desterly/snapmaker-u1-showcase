@@ -56,7 +56,8 @@ test('native camera loads actual provider in a separate realm with fallback and 
   const card=cameraCard(page);
   expect(await card.evaluate((el:any)=>({device:el._cfg.device,show:el._cfg.show,rtc:el._cfg.camera_webrtc,ha:el._cfg.camera_ha_stream}))).toEqual({device:'device-1',show:['stage'],rtc:'auto',ha:'off'});
   await expect(card.getByRole('button',{name:'Pause',exact:true})).toBeVisible();
-  await expect(card.getByRole('button',{name:'Emergency stop',exact:true})).toBeVisible();
+  await expect(card.getByRole('button',{name:'Emergency stop',exact:true})).toHaveCount(0);
+  await expect(page.locator('snapmaker-u1-showcase-layout .safety').getByRole('button',{name:'Emergency stop',exact:true})).toBeVisible();
   await page.evaluate(()=>{const d=(window as any).demo;const old=d.hass.states['sensor.renamed_1_machine'];d.hass.states={...d.hass.states,'sensor.renamed_1_machine':{...old,attributes:{...old.attributes,values:{...old.attributes.values,progress:82}}}};d.refresh();});
   await expect.poll(()=>card.evaluate((el:any)=>el._d.progress)).toBe(82);
   expect(errors).toEqual([]);expect(await page.evaluate(()=>(window as any).demo.serviceCalls)).toEqual([]);
