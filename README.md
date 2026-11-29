@@ -40,4 +40,4 @@ Showcase renders its own UI and composes registered official cards. It never bun
 
 MIT; original Cutaway geometry retains Reaper2507's MIT notice. Studio references Reaper’s original image as an external resource and includes an original vector fallback. Unresolved Reaper PNG provenance means those images are excluded. Distributed Lit license texts accompany the release. [Attribution and provenance](THIRD_PARTY_NOTICES.md).
 
-[Copyable dashboard YAML](examples/dashboard.yaml). Use `dashboard_style: standard` for native sections instead of the full-width workspace. Editable snapshot export always produces separate native cards.
+[Strategy-settings YAML for Edit dashboard](examples/strategy-options.yaml) · [Full-dashboard YAML](examples/dashboard.yaml). Use `dashboard_style: standard` for native sections instead of the full-width workspace. Editable snapshot export always produces separate native cards.

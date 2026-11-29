@@ -1,3 +1,7 @@
+## Configuration-editor clarification — 28 November 2026
+
+The user's Edit dashboard screenshot exposed an ambiguity in the instructions: the managed strategy editor expects a top-level `type`, while a full-dashboard raw editor expects the outer `strategy` wrapper. The official HA dialog initializes from `config.strategy` and wraps the result when saving. Its actual `getStrategyTag` resolver reproduced the reported undefined `startsWith` error when given the whole dashboard instead of the strategy; the strategy-only example resolved the registered dashboard tag correctly. INSTALLATION.md and separate YAML examples now distinguish the editors. No application JS or printer behavior changed; the existing alpha.2 binary and previously generated release archive remain intact.
+
 # Current release — 0.1.0-alpha.2
 
 28 November 2026: redesigned following the user's live alpha.1 screenshot and request for Reaper's visual style. User reported alpha.1 functional in HA; alpha.2 itself remains locally verified and is not deployed by this work.

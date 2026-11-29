@@ -22,7 +22,25 @@ The ZIP is a review/install archive; it is not the newer HA 2026.12-only fronten
 
 ## Upgrade alpha.1 to the redesigned alpha.2
 
-Replace the Showcase JS resource with `dist/snapmaker-u1-showcase.js` from this release and change the local resource URL to `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.2`. Fully reload the browser to replace registered constructors. No HA backend restart is needed for this frontend update. Existing strategy options are retained; use this at the **dashboard root**, with no `views:` wrapper:
+Replace the Showcase JS resource with `dist/snapmaker-u1-showcase.js` from this release and change the local resource URL to `/local/snapmaker-u1-showcase/snapmaker-u1-showcase.js?v=0.1.0-alpha.2`. Fully reload the browser to replace registered constructors. No HA backend restart is needed for this frontend update. Existing strategy options are retained. Home Assistant has two YAML editors with different formats:
+
+- **Edit dashboard → Edit in YAML** (the strategy-settings dialog): paste only the strategy options, beginning with `type:`. Use the first example below.
+- **Full-dashboard raw configuration or dashboard YAML file**: use the outer `title:` and `strategy:` wrapper in the second example. Keep it at the dashboard root, outside `views:`.
+
+In the **Edit dashboard** dialog shown when editing a managed Showcase dashboard, replace its YAML with:
+
+```yaml
+type: custom:snapmaker-u1-showcase
+dashboard_style: showcase
+visualization: studio
+layout: full
+appearance: dark
+density: compact
+```
+
+Do not include `title:` or a `strategy:` wrapper in that dialog. HA already wraps these options in `strategy` when saving. Pasting a full dashboard there makes its top-level `type` undefined and produces the `startsWith` configuration error. This is an editor-format issue; changing the JavaScript resource is unnecessary.
+
+For the **full-dashboard raw editor or a dashboard YAML file**, use:
 
 ```yaml
 title: Snapmaker U1 Showcase
@@ -41,7 +59,7 @@ This gives the dark, three-column workspace with a header, compact tools/photo c
 
 The default photo is referenced directly from Reaper2507’s pinned repository revision, recorded with its checksum in `external-assets.json`. It is an image resource only; no old frontend JS is loaded. This avoids redistributing raster bytes whose asset-specific origin remains unverified. It requires browser access to `raw.githubusercontent.com`. On an image error, the built-in vector appears automatically; local telemetry and controls continue.
 
-If the original image is already installed from Reaper, add this under `strategy` to use that local copy:
+If the original image is already installed from Reaper, add `printer_image` alongside the other options in the strategy-settings dialog, or under `strategy` in a full-dashboard configuration:
 
 ```yaml
   printer_image: /local/media/snapmaker-u1/showcase/studio.png

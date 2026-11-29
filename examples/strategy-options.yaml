@@ -1,0 +1,8 @@
+# Managed dashboard: Edit dashboard -> Edit in YAML.
+# This dialog edits only the strategy options; do not add a strategy wrapper.
+type: custom:snapmaker-u1-showcase
+dashboard_style: showcase
+visualization: studio
+layout: full
+appearance: dark
+density: compact

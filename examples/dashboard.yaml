@@ -1,4 +1,6 @@
-# Paste at the dashboard root (not inside views or a view editor).
+# Full-dashboard raw configuration or YAML file only.
+# For the managed Edit dashboard dialog, use strategy-options.yaml instead.
+# Keep this at dashboard root, outside views.
 title: Snapmaker U1 Showcase
 strategy:
   type: custom:snapmaker-u1-showcase
